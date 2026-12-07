@@ -326,7 +326,7 @@ html[data-theme="dark"] .layers-slide{--l-teal:#34c6c6; --l-brand:#5c92ff; --l-v
 .ex-pf.skip{background:rgba(255,255,255,.08); color:rgba(255,255,255,.5);}
 /* slide 19 — Demo 3: headless YAML runner (editor + terminal) */
 .yaml-demo .ex-chk select{background:var(--r-surface); border:1px solid var(--r-line); border-radius:6px; padding:2px 6px; color:var(--r-ink); font-family:inherit; font-weight:700;}
-.yaml-demo .yaml-body{display:grid; grid-template-columns:1fr 1fr; gap:14px; height:225px; margin-top:2px;}
+.yaml-demo .yaml-body{display:grid; grid-template-columns:1fr 1fr; gap:14px; height:220px; margin-top:2px;}
 .yaml-demo .ex-ed{width:100%; height:100%; resize:none; background:#0E1A3A; color:#D6E2FF; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:12px 14px; font-family:var(--mono); font-size:12px; line-height:1.5;}
 .yaml-demo .ex-ed:focus{outline:none; border-color:#2E6BE6;}
 .yaml-demo .ex-term{background:#0E1A3A; color:#D6E2FF; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:12px 14px; font-family:var(--mono); font-size:12px; line-height:1.5; overflow:auto; white-space:pre-wrap; word-break:break-word;}
@@ -2298,7 +2298,7 @@ if(document.getElementById('layerPanel')) showLayer('unit');
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MCQ=[
     {q:"Why shouldn't you assert an exact string on an agent's reply?",o:["It's slower to run","Replies are non-deterministic — the same input can produce different wording","Testing Center forbids string matching","Exact strings aren't supported in YAML"],c:1,w:'Assert on topic, action, and the meaning / key-facts of the outcome instead.'},    
-    {q:'Where should Agentforce Testing Center runs happen?',o:['Production, for realism','Sandboxes only','Scratch orgs only','Your local machine'],c:1,w:'Runs consume requests / credits and can modify CRM data.'},
+    {q:'Where should Agentforce Testing Center runs happen?',o:['Production, for realism','Sandboxes only','Scratch orgs only','Your local machine'],c:1,w:'Can modify CRM data.'},
     {q:'A new model version ships with no code change. What catches a regression?',o:['Nothing — no commit, no risk','Re-running only the Apex tests','Continuous and Scheduled (Nightly) Automated Agent Testing','Change sets'],c:2,w:'Agents drift without commits, so continuous testing runs on a schedule.'},
     {q:'Which tool checks what the customer actually sees in the chat channel (iframe, handoff, rich content)?',o:['Agentforce Testing Center','sf agent preview','Apex test classes','Playwright (UI / channel testing)'],c:3,w:'Testing Center checks the brain; Playwright checks the rendered channel — loose on text, strict on UI state.'}
   ];
