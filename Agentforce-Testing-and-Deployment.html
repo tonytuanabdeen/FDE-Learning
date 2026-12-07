@@ -2340,6 +2340,7 @@ if(document.getElementById('layerPanel')) showLayer('unit');
       m.o.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'"><span class="key">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>').join('')+
       '</div><div class="why-ans"><b>Why:</b> '+esc(m.w)+'</div>';
     if(graded[qi]!=null)applyGrade(graded[qi]);
+    document.getElementById('q2next').disabled=(qi===MCQ.length-1);
   }
   mount.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('.opt');if(!b||graded[qi]!=null)return;applyGrade(+b.dataset.i);});
   document.getElementById('q2reveal').addEventListener('click',e=>{e.stopPropagation();if(graded[qi]==null)applyGrade(MCQ[qi].c);});
