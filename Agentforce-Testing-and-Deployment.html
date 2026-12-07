@@ -357,23 +357,6 @@ html[data-theme="dark"] .layers-slide{--l-teal:#34c6c6; --l-brand:#5c92ff; --l-v
 .pw-slide .res-vcap code{font-family:var(--mono); font-size:11px; color:var(--r-deploy);}
 .pw-slide .res-video{border:1px solid var(--r-line); border-radius:12px; overflow:hidden; background:#000;}
 .pw-slide .res-video video{display:block; width:100%; height:100%; object-fit:contain;}
-/* slide 20 — interactive four-dimension scenario designer */
-.scn-slide .scn-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:6px;}
-.scn-slide .scn-card{position:relative; text-align:left; background:var(--r-surface); border:1px solid var(--r-line); border-top:4px solid var(--c); border-radius:14px; padding:15px 18px; cursor:pointer; font-family:inherit; box-shadow:var(--r-shadow); transition:transform .15s ease, box-shadow .15s ease;}
-.scn-slide .scn-card:hover{transform:translateY(-3px);}
-.scn-slide .scn-card[aria-selected="true"]{background:var(--c); border-color:var(--c);}
-.scn-slide .scn-card[aria-selected="true"] .scn-t,.scn-slide .scn-card[aria-selected="true"] .scn-s{color:#fff;}
-.scn-slide .scn-card[aria-selected="true"] .scn-n{background:#fff; color:var(--c);}
-.scn-slide .scn-n{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--c); color:#fff; font-weight:800; font-size:15px; margin-bottom:10px;}
-.scn-slide .scn-t{font-size:22px; font-weight:800; letter-spacing:-.01em; color:var(--r-ink); line-height:1.1;}
-.scn-slide .scn-s{font-size:13px; color:var(--r-muted); margin-top:3px;}
-.scn-slide .scn-panel{margin-top:18px; background:var(--r-surface-2); border:1px solid var(--r-line); border-left:5px solid var(--c,transparent); border-radius:14px; padding:22px 26px; min-height:212px;}
-.scn-slide .scn-panel h3{font-size:22px; font-weight:800; letter-spacing:-.02em; color:var(--r-ink); margin:0 0 8px;}
-.scn-slide .scn-panel .pd{font-size:15px; color:var(--r-ink); line-height:1.5; margin:0 0 16px; max-width:76ch;}
-.scn-slide .scn-ex{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
-.scn-slide .scn-ex div{display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--r-ink); background:var(--r-surface); border:1px solid var(--r-line); border-radius:10px; padding:10px 14px; line-height:1.35;}
-.scn-slide .scn-ex div::before{content:"›"; color:var(--c); font-weight:800; font-size:16px; line-height:1.2;}
-.scn-slide .scn-ex code{font-family:var(--mono); font-size:12.5px; background:var(--r-surface-2); border:1px solid var(--r-line); border-radius:5px; padding:0 5px; color:var(--r-deploy);}
 /* slide 17 — ACT: two define/evaluate panels, matched to slide 11's card metrics */
 .act-slide .act-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:6px;}
 .act-slide .act-card{background:var(--r-surface); border:1px solid var(--r-line); color:var(--r-ink); border-radius:18px; box-shadow:var(--r-shadow); padding:26px 28px; overflow:hidden; display:flex; flex-direction:column;}
@@ -383,10 +366,10 @@ html[data-theme="dark"] .layers-slide{--l-teal:#34c6c6; --l-brand:#5c92ff; --l-v
 .act-slide .act-foot{margin-top:16px; font-size:13.5px; color:var(--r-muted); line-height:1.4;}
 .act-slide .act-foot b{color:var(--r-ink);}
 /* slide 23 — flat metadata table matched to onboarding reference (light) */
-.bundle-slide table.cmp{border-collapse:collapse; border-spacing:0; width:100%; font-size:15px; box-shadow:none; border-radius:0; overflow:visible;}
-.bundle-slide table.cmp thead th{background:var(--r-surface-2); color:var(--r-ink); font-weight:700; font-size:15px; text-align:left; padding:10px 12px; border-bottom:1px solid var(--r-line);}
-.bundle-slide table.cmp td{background:transparent; color:var(--r-ink); text-align:left; padding:10px 12px; border-bottom:1px solid var(--r-line); vertical-align:top;}
-.bundle-slide table.cmp td:first-child{background:transparent; color:var(--r-ink); font-weight:600; width:34%;}
+.bundle-slide table.cmp{border-collapse:collapse; border-spacing:0; width:100%; font-size:12px; box-shadow:none; border-radius:0; overflow:visible;}
+.bundle-slide table.cmp thead th{background:var(--r-surface-2); color:var(--r-ink); font-weight:700; font-size:12px; text-align:left; padding:4px 12px; border-bottom:1px solid var(--r-line);}
+.bundle-slide table.cmp td{background:transparent; color:var(--r-ink); text-align:left; padding:4px 12px; border-bottom:1px solid var(--r-line); vertical-align:top;}
+.bundle-slide table.cmp td:first-child{background:transparent; color:var(--r-ink); font-weight:600; width:28%; padding: 10px 12px;}
 .bundle-slide table.cmp tbody tr:nth-child(even) td:not(:first-child),
 .bundle-slide table.cmp tbody tr:nth-child(odd) td:not(:first-child){background:transparent;}
 .bundle-slide table.cmp tbody tr:last-child td{border-bottom:0;}
@@ -537,6 +520,20 @@ html[data-theme="dark"] .metaloc-slide .ml-callout{background:#1A2248; border:1p
 .rsheet-slide .rs-doc-btn{flex:none; display:inline-flex; align-items:center; gap:8px; background:var(--r-deploy); color:#fff; border:0; border-radius:10px; padding:10px 16px; font-family:inherit; font-weight:800; font-size:13px; letter-spacing:.01em; cursor:pointer; box-shadow:var(--r-shadow); transition:filter .15s ease, transform .15s ease;}
 .rsheet-slide .rs-doc-btn:hover{filter:brightness(1.08); transform:translateY(-1px);}
 .rsheet-slide .rs-doc-btn:focus-visible{outline:3px solid var(--r-overview3); outline-offset:2px;}
+/* slide 15 — zoom button + in-slide video modal */
+.pw-slide .res-video{position:relative;}
+.pw-slide .pw-zoom{position:absolute; top:8px; right:8px; z-index:2; width:34px; height:34px; border:0; border-radius:9px; background:rgba(6,16,48,.72); color:#fff; font-size:17px; line-height:1; cursor:pointer; display:grid; place-items:center; transition:background .15s;}
+.pw-slide .pw-zoom:hover{background:var(--r-deploy);}
+.pw-slide .pw-zoom:focus-visible{outline:3px solid var(--r-overview3); outline-offset:2px;}
+.pw-slide .rs-modal{position:absolute; inset:0; z-index:20; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(6,16,48,.7); border-radius:14px;}
+.pw-slide .rs-modal.open{display:flex; animation:rsModalIn .18s ease;}
+.pw-slide .rs-modal-panel{width:min(1000px,94%); max-height:100%; display:flex; flex-direction:column; background:var(--r-surface); color:var(--r-ink); border:1px solid var(--r-line); border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.42); overflow:hidden;}
+.pw-slide .rs-modal-head{flex:none; display:flex; align-items:center; gap:12px; padding:12px 18px; border-bottom:1px solid var(--r-line);}
+.pw-slide .rs-modal-head h3{margin:0; font-size:16px; font-weight:800; color:var(--r-ink);}
+.pw-slide .rs-modal-x{margin-left:auto; width:32px; height:32px; flex:none; border:1px solid var(--r-line); background:var(--r-surface-2); color:var(--r-ink); border-radius:9px; font-size:16px; cursor:pointer;}
+.pw-slide .rs-modal-x:hover{background:var(--r-line);}
+.pw-slide .pw-modal-body{background:#000; min-height:0;}
+.pw-slide .pw-modal-body video{display:block; width:100%; max-height:560px; object-fit:contain;}
 /* inline overlay — contained to the slide, not a browser window */
 .rsheet-slide .rs-modal{position:absolute; inset:0; z-index:20; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(6,16,48,.55); border-radius:14px;}
 .rsheet-slide .rs-modal.open{display:flex; animation:rsModalIn .18s ease;}
@@ -802,12 +799,6 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
 .deck-timer.danger .tdot{background:var(--coral,#C0392B); box-shadow:0 0 0 4px rgba(192,57,43,.18);}
 @keyframes tpulse{0%,100%{opacity:1;}50%{opacity:.45;}}
 
-/* presenter notes */
-.notes{position:fixed; left:0; right:0; bottom:0; z-index:60; max-height:42vh; overflow:auto;
-  background:rgba(8,12,34,.96); color:#D6DEF2; padding:18px 26px; font-size:15px; line-height:1.5;
-  border-top:2px solid var(--purple); display:none;}
-.notes.show{display:block;}
-.notes b{color:#fff;}
 
 /* presenting: hide ALL chrome */
 #deck.presenting .hud,#deck.presenting .hint-k{opacity:0; pointer-events:none;}
@@ -1277,7 +1268,8 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
               <div class="res-tile rate"><div class="rn">100%</div><div class="rl">Pass rate</div></div>
             </div>
             <div class="res-video">
-              <video controls preload="metadata" poster="assets/journey-poster.png">
+              <button type="button" class="pw-zoom" id="pwZoom" aria-haspopup="dialog" aria-controls="pwVidModal" aria-label="Enlarge recording" title="Enlarge recording">⤢</button>
+              <video id="pwInline" controls controlsList="nofullscreen" disablePictureInPicture preload="metadata" poster="assets/journey-poster.png">
                 <source src="assets/journey-e2e.webm" type="video/webm" />
                 Your browser can’t play this recording — <a href="assets/journey-e2e.webm">download it ↗</a>.
               </video>
@@ -1288,6 +1280,19 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
               <p class="res-vcap">▶ The complete multi-turn flow — greeting → discovery → preferences → event cards → venue citation — captured by the <code>journey.spec.ts</code> run.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+    <div id="pwVidModal" class="rs-modal" role="dialog" aria-modal="true" aria-labelledby="pwVidTitle" onclick="event.stopPropagation(); if(event.target===this)pwCloseVid()">
+      <div class="rs-modal-panel" onclick="event.stopPropagation()">
+        <div class="rs-modal-head">
+          <h3 id="pwVidTitle">journey.spec.ts — full recording</h3>
+          <button type="button" class="rs-modal-x" aria-label="Close" onclick="event.stopPropagation(); pwCloseVid()">✕</button>
+        </div>
+        <div class="pw-modal-body">
+          <video id="pwModalVid" controls controlsList="nofullscreen" disablePictureInPicture playsinline preload="none" poster="assets/journey-poster.png">
+            <source src="assets/journey-e2e.webm" type="video/webm" />
+          </video>
         </div>
       </div>
     </div>
@@ -1340,26 +1345,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
     <div class="pagenum">16</div>
   </section>  
 
-  <!-- =================== SLIDE 17 — DESIGNING SCENARIOS (INTERACTIVE) =================== -->
-  <section class="slide ref-adlc scn-slide">
-    <div class="refcard2">
-      <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
-      <h1 class="title">Building effective agent test scenarios</h1>
-      <p class="sub">Design each test across four dimensions — select one to explore</p>
-      <div class="body">
-        <div class="scn-grid">
-          <button class="scn-card" data-dim="scenario" style="--c:var(--sky)"><span class="scn-n">1</span><div class="scn-t">Scenario</div><div class="scn-s">Define the goal</div></button>
-          <button class="scn-card" data-dim="persona" style="--c:var(--bluemid)"><span class="scn-n">2</span><div class="scn-t">Persona</div><div class="scn-s">Represent the user</div></button>
-          <button class="scn-card" data-dim="data" style="--c:var(--purple)"><span class="scn-n">3</span><div class="scn-t">Data</div><div class="scn-s">Vary the state</div></button>
-          <button class="scn-card" data-dim="outcome" style="--c:var(--navy)"><span class="scn-n">4</span><div class="scn-t">Outcome</div><div class="scn-s">Make it observable</div></button>
-        </div>
-        <div class="scn-panel" id="dimPanel" aria-live="polite"></div>
-      </div>
-    </div>
-    <div class="pagenum">17</div>
-  </section>
-
-  <!-- =================== SLIDE 18 — FOUR-QUESTION KNOWLEDGE CHECK (MCQ) =================== -->
+  <!-- =================== SLIDE 17 — FOUR-QUESTION KNOWLEDGE CHECK (MCQ) =================== -->
   <section class="slide ref-adlc mcq-slide">
     <div class="refcard2">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1373,10 +1359,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         <button class="mcq-btn" id="q1reveal" type="button" style="margin-left:auto">Reveal answer</button>
       </div>
     </div>
-    <div class="pagenum">18</div>
+    <div class="pagenum">17</div>
   </section>
 
-  <!-- =================== SLIDE 19 — SECTION: DEPLOYMENT =================== -->
+  <!-- =================== SLIDE 18 — SECTION: DEPLOYMENT =================== -->
   <section class="slide section">
     <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
     <div class="wrap" style="top:188px">
@@ -1384,10 +1370,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <h1>Agentforce <span class="deploy">Deployment</span></h1>
       <div class="lede">Deployment starts with metadata. <span style="color:#F2A64A;">Ship metadata, not surprises</span></div>
     </div>
-    <div class="pagenum">19</div>
+    <div class="pagenum">18</div>
   </section>
 
-  <!-- =================== SLIDE 20 — AN AGENT IS A BUNDLE OF METADATA =================== -->
+  <!-- =================== SLIDE 19 — AN AGENT IS A BUNDLE OF METADATA =================== -->
   <section class="slide ref-adlc bundle-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1395,25 +1381,50 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <p class="sub">Move it all together — miss one dependency and the agent lands broken</p>
       <div class="body">
         <table class="cmp">
-          <thead><tr><th style="width:34%">Metadata type</th><th>What it represents</th></tr></thead>
+          <thead><tr><th style="width:28%">Metadata type</th><th>What it represents</th></tr></thead>
           <tbody>
             <tr><td><span class="mono">AiAuthoringBundle</span></td><td>The <b>draft</b> agent as an Agent Script <span class="mono">.agent</span> file (new Agentforce Builder) — human-readable, easy to review in PRs.</td></tr>
-            <tr><td><span class="mono">AiAgentDefinition</span></td><td>Agent-level definition — its type, description, context variables and other agent-wide settings (runtime, created on commit).</td></tr>
-            <tr><td><span class="mono">AiAgentDefinitionVersion</span></td><td>Version-specific configuration — the planner, subagents and actions. Committed versions are <b>immutable</b>; one is active.</td></tr>
+            <tr><td><span class="mono">* AiAgentDefinition</span></td><td>Agent-level definition — its type, description, context variables and other agent-wide settings (runtime, created on commit).</td></tr>
+            <tr><td><span class="mono">* AiAgentDefinitionVersion</span></td><td>Version-specific configuration — the planner, subagents and actions. Committed versions are <b>immutable</b>; one is active.</td></tr>
             <tr><td><span class="mono">GenAiPromptTemplate</span></td><td>Prompt templates used by actions.</td></tr>
             <tr><td><span class="mono">AiEvaluationDefinition</span></td><td>Testing Center test suites — the gate ships <b>with</b> the agent.</td></tr>
             <tr><td><span class="mono">Dependencies</span></td><td>ApexClass, Flow, custom objects &amp; fields, permission sets, and Data Library / Data Cloud assets.</td></tr>
           </tbody>
         </table>
-        <div class="note" style="margin-top:16px; font-size:13.5px; color:var(--text); background:var(--card2); border:1px solid var(--line); border-left:4px solid var(--bluemid); border-radius:0 10px 10px 0; padding:12px 16px; line-height:1.45">
-          <b style="color:var(--bluemid)">Draft vs runtime:</b> the draft lives in <span class="mono">AiAuthoringBundle</span>; the runtime (<span class="mono">AiAgentDefinition</span> + <span class="mono">AiAgentDefinitionVersion</span>) is created on commit — and committed versions are immutable, which is exactly what makes rollback reliable. Needs <b>API v66.0+</b>;
+        <div class="note" style="margin-top:8px; font-size:12px; color:var(--text); background:var(--card2); border:1px solid var(--line); border-left:4px solid var(--bluemid); border-radius:0 10px 10px 0; padding:10px 14px; line-height:1.4">
+          <b style="color:var(--bluemid); font-size:14px">Moving an Agentforce agent between orgs just got dramatically simpler</b>
+          <p style="margin:4px 0 8px"><b>TL;DR</b> — Starting in <b>API v68 (Winter '27)</b>, an agent is two metadata types: <span class="mono">AiAgentDefinition</span> and <span class="mono">AiAgentDefinitionVersion</span>. Name those two, and the CLI brings the rest — topic and action schemas, agent graph, agent script, plus the Flows, Apex Classes, and Prompt Templates your actions invoke. No more hand-maintaining a dependency graph in <span class="mono">package.xml</span>.</p>
+          <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:14px; align-items:start; margin-top: 15px;">
+            <div>
+              <b style="color:var(--bluemid)">Before</b>
+              <ul style="margin:3px 0 0; padding-left:18px">
+                <li>At least three metadata types (<span class="mono">AiAuthoringBundle</span>, <span class="mono">Bot</span>, <span class="mono">GenAiPlannerBundle</span>) and usually more (<span class="mono">ApexClass</span>, <span class="mono">FlowDefinition</span>, <span class="mono">GenAiPromptTemplate</span>, <span class="mono">GenAiFunction</span>, <span class="mono">GenAiPlugin</span>…)</li>
+                <li>Every Apex class, Flow, and Prompt Template behind every action listed manually — against the correct agent version</li>
+                <li>Miss one and you get a failed deploy, or worse, a deploy that "succeeds" into a broken agent</li>
+              </ul>
+            </div>
+            <div>
+              <b style="color:var(--bluemid)">Now</b>
+              <pre class="code" style="font-size:10px; padding:6px 12px; margin:3px 0 0; line-height:1.2; overflow:visible">&lt;Package xmlns="http://soap.sforce.com/2006/04/metadata"&gt;
+    &lt;types&gt;
+        &lt;members&gt;DataAgent&lt;/members&gt;
+        &lt;name&gt;AiAgentDefinition&lt;/name&gt;
+    &lt;/types&gt;
+    &lt;types&gt;
+        &lt;members&gt;DataAgent#*&lt;/members&gt;
+        &lt;name&gt;AiAgentDefinitionVersion&lt;/name&gt;
+    &lt;/types&gt;
+    &lt;version&gt;68.0&lt;/version&gt;
+&lt;/Package&gt;</pre>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="pagenum">20</div>
+    <div class="pagenum">19</div>
   </section>
 
-  <!-- =================== SLIDE 21 — WHERE YOUR METADATA LIVES =================== -->
+  <!-- =================== SLIDE 20 — WHERE YOUR METADATA LIVES =================== -->
   <section class="slide ref-adlc metaloc-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1443,10 +1454,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">21</div>
+    <div class="pagenum">20</div>
   </section>
 
-  <!-- =================== SLIDE 22 — PACKAGE.XML (interactive builder) =================== -->
+  <!-- =================== SLIDE 21 — PACKAGE.XML (interactive builder) =================== -->
   <section class="slide ref-adlc pxb-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1471,10 +1482,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">22</div>
+    <div class="pagenum">21</div>
   </section>
 
-  <!-- =================== SLIDE 23 — CLI: RETRIEVE, VALIDATE, DEPLOY (interactive) =================== -->
+  <!-- =================== SLIDE 22 — CLI: RETRIEVE, VALIDATE, DEPLOY (interactive) =================== -->
   <section class="slide ref-adlc fd-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1501,10 +1512,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">23</div>
+    <div class="pagenum">22</div>
   </section>
 
-  <!-- =================== SLIDE 24 — SUBSECTION: DEPLOYMENT TOOLING =================== -->
+  <!-- =================== SLIDE 23 — SUBSECTION: DEPLOYMENT TOOLING =================== -->
   <section class="slide section">
     <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
     <div class="wrap" style="top:188px">
@@ -1512,10 +1523,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <h1>Deployment <span class="deploy">Tooling</span></h1>
       <div class="lede">We rarely pick the tool — the customer usually has one. <br/>Be fluent enough to plug the agent into whatever exists, and never skip the Data 360 path.</div>
     </div>
-    <div class="pagenum">24</div>
+    <div class="pagenum">23</div>
   </section>
 
-  <!-- =================== SLIDE 25 — DEPLOYMENT OPTIONS (tabs) =================== -->
+  <!-- =================== SLIDE 24 — DEPLOYMENT OPTIONS (tabs) =================== -->
   <section class="slide ref-adlc dopt-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1532,10 +1543,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         <div class="dopt-panel" id="doptPanel" aria-live="polite"></div>
       </div>
     </div>
-    <div class="pagenum">25</div>
+    <div class="pagenum">24</div>
   </section>
 
-  <!-- =================== SLIDE 26 — ENTERPRISE CI/CD PATHWAY =================== -->
+  <!-- =================== SLIDE 25 — ENTERPRISE CI/CD PATHWAY =================== -->
   <section class="slide ref-adlc cicd-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1547,10 +1558,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">26</div>
+    <div class="pagenum">25</div>
   </section>
 
-  <!-- =================== SLIDE 27 — RELEASE RUN SHEET =================== -->   
+  <!-- =================== SLIDE 26 — RELEASE RUN SHEET =================== -->   
   <section class="slide ref-adlc rsheet-slide trust-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1610,10 +1621,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">27</div>
+    <div class="pagenum">26</div>
   </section>
 
-  <!-- =================== SLIDE 28 — DATA 360 / DATA KITS COVERAGE =================== -->
+  <!-- =================== SLIDE 27 — DATA 360 / DATA KITS COVERAGE =================== -->
   <section class="slide ref-adlc d360-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1654,10 +1665,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         <div class="d360-foot"><b>Check current coverage:</b> support varies by release, Data Kit type, connector and feature; activation targets and other unsupported types need a separate path.</div>
       </div>
     </div>
-    <div class="pagenum">28</div>
+    <div class="pagenum">27</div>
   </section>
 
-  <!-- =================== SLIDE 29 — DEPLOYMENT KNOWLEDGE CHECK (MCQ) =================== -->
+  <!-- =================== SLIDE 28 — DEPLOYMENT KNOWLEDGE CHECK (MCQ) =================== -->
   <section class="slide ref-adlc mcq-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1671,10 +1682,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         <button class="mcq-btn" id="q2reveal" type="button" style="margin-left:auto">Reveal answer</button>
       </div>
     </div>
-    <div class="pagenum">29</div>
+    <div class="pagenum">28</div>
   </section>
 
-  <!-- =================== SLIDE 30 — THANK YOU =================== -->
+  <!-- =================== SLIDE 29 — THANK YOU =================== -->
   <section class="slide section thanks">
     <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
     <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span>
@@ -1682,14 +1693,14 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <h1>Thank&nbsp;you</h1>
       <div class="thx-sub">Prove it, then ship it.</div>
     </div>
-    <div class="pagenum">30</div>
+    <div class="pagenum">29</div>
   </section>
 
   </div><!-- /stage -->
 
   <!-- ===== HUD (hidden while presenting) ===== -->
   <div class="deck-timer" id="deckTimer" title="Session timer — click to pause / resume"><span class="tdot"></span><span id="deckTimerT">60:00</span></div>
-  <div class="hint-k" id="hintk">← → navigate &nbsp;·&nbsp; F present &nbsp;·&nbsp; T theme &nbsp;·&nbsp; N notes</div>
+  <div class="hint-k" id="hintk">← → navigate &nbsp;·&nbsp; F present &nbsp;·&nbsp; T theme</div>
   <div class="hud" id="hud">
     <button onclick="go(-1)">‹ Prev</button>
     <span class="gotoWrap">
@@ -1701,11 +1712,9 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
     <button onclick="go(1)">Next ›</button>
     <span class="sep"></span>
     <button onclick="toggleTheme()" id="themebtn">◐ Dark mode</button>
-    <button onclick="toggleNotes()">Notes</button>
     <span class="sep"></span>
     <button class="present" onclick="present()">▶ Present</button>
   </div>
-  <div class="notes" id="notes"></div>
 </div>
 
 <script>
@@ -1714,30 +1723,13 @@ const deck   = document.getElementById('deck');
 const slides = Array.from(document.querySelectorAll('.slide'));
 const stage  = document.getElementById('stage');
 const countEl= document.getElementById('count');
-const notesEl= document.getElementById('notes');
-let i = 0, notesOn = false;
-
-const NOTES = [     
- "<b>Section divider — Part 3: Agentic Deployment.</b> Pivot from testing to shipping. The frame: deployment starts with metadata, and an agent is metadata — a bundle of linked components (Bot/BotVersion, topics, actions, the Apex/Flow behind them, the agent user's permission set, and its tests) that must move together, or the agent lands broken.",
- "<b>An agent is a bundle of metadata.</b> Walk the table top to bottom. AiAuthoringBundle = the DRAFT .agent file, reviewed in a PR. AiAgentDefinition = agent-level runtime (type, description, context variables, settings). AiAgentDefinitionVersion = version config — planner, subagents, actions — immutable once committed, one active. GenAiPromptTemplate = prompt templates actions call. AiEvaluationDefinition = Testing Center suites that ship WITH the agent. Dependencies = Apex, Flow, objects/fields, permission sets, Data Library / Data Cloud. Key message: these move TOGETHER — miss one and the deploy fails or, worse, deploys an agent that silently can't act. Draft lives in AiAuthoringBundle; runtime is created on commit and is immutable — which makes rollback reliable. Needs API v66.0+; verify type names against the Move-an-agent guide / Metadata Coverage Report.",
- "<b>Where your metadata lives.</b> Walk the chain left to right — click each stop. Scratch org: disposable, built from the repo, starts empty so it proves your source is complete. Developer sandbox: prod metadata, little/no data, daily refresh — build & break-fix. Integration/QA: Developer Pro or Partial Copy where merged work meets other changes. UAT/staging: Full sandbox, complete copy, 29-day refresh — final validation. Production: live users, deploys need tests, agree a window + approver, never edit directly. Land the callout: version control is the source of truth — orgs are places to run it; never treat production as the master copy.",
- "<b>package.xml.</b> The manifest is what says WHAT moves — types + members to retrieve or deploy. Walk the file: it carries the draft (AiAuthoringBundle), the runtime (AiAgentDefinition + AiAgentDefinitionVersion), and every dependency the actions need (ApexClass, Flow, GenAiPromptTemplate), plus the permission set and the eval suite — all at API v66.0. Habits: use EXACT member names as retrieved (don't guess suffixes); generate a starter with sf project generate manifest --from-org then trim it; the Agent pseudo-type pulls an agent and its parts in one go; keep ONE manifest per release and commit it with the change so the repo stays the source of truth.",
- "<b>Salesforce CLI: retrieve, validate, deploy (interactive).</b> Step through the terminal live — click Run next command and read the 'why' under each step. Cycle: login (alias per org) → retrieve the agent via the Agent pseudo-type → commit in Git → VALIDATE against the target (full deploy + tests, saves nothing — fix failures here, days before the window) → QUICK-DEPLOY the already-validated job in the window (seconds) → publish the authoring bundle (draft → immutable version) → activate (flip the serving version; rollback = reactivate the previous one). The checklist on the right is the pre-deploy habit — don't press deploy until every box is true; write the rollback version number down first.",
- "<b>Subsection divider — Deployment tooling (~15s).</b> Reset the frame: we rarely pick the tool, the customer usually has one — change sets, DevOps Center, a CI/CD platform, or an ISV tool. Our job is to be fluent enough to plug the agent into whatever exists. And whatever the tool, never skip the Data 360 path — knowledge and grounding are data, not metadata, and move as data kits on a separate deploy path.",
- "<b>Deployment options (interactive tabs).</b> Click across the five tabs — same CLI underneath, the difference is who runs it and how it's governed. Change sets: no VC/rollback, weak on agent metadata — not for agent work. DevOps Center: free, Git-backed, work items + stages — the step off change sets. CLI scripts: the commands run by a person — first releases & rehearsals. CI/CD: GitHub Actions / Bitbucket / Azure / Jenkins / GitLab, headless with JWT — gated agent test suites, you own the pipeline. ISV tab shows the four vendors as cards — Copado (native, governed teams), Gearset (comparison-driven, documented Agentforce support), AutoRABIT (security/compliance for regulated industries), Flosum (100% native, data residency). Close on: verify current agent-metadata support with every vendor.",
- "<b>The enterprise CI/CD pathway.</b> Read it left to right as a promotion flow and top-down as Git→orgs. Plan: work in a tracking tool. Code: developers work on Feature branches, push source, deploy to the Dev Org. Test (QA/Integration): a CI Org runs on a cron (★ automation); merges into Develop trigger a Validate-Only against SIT, then PR-approval deploy (★). UAT: cut a release branch (git checkout -b release.1.02), merge-request approval promotes to the UAT Full sandbox. Release: final merge-request approval promotes to Prod. Branch model: Master, Release, Develop, Feature. Sandboxes: Developer, Partial Copy (SIT), Full Copy (UAT). Roles: Dev Team, QA, Release Manager. The ★ marks are where humans stop clicking and the pipeline takes over — and for agents, the agent-test gate lives on those QA/Integration merges.",
- "<b>Release run sheet — version the complete release.</b> The operating rule: package everything that CAN be deployed, and defer manual work unless it's a genuine prerequisite. Three columns. Pre-deployment: only the dependencies that must exist first — feature/licence/connection readiness, external or Data 360 prerequisites — captured as exact clicks, values, owner and evidence, automated where possible with a defined stop-check. Deployment package (the default): the agent + supporting metadata, Apex/Flows/prompts/tests, permissions/schema/config, environment-safe defaults, one reviewed source version. Post-deployment: the home for whatever truly can't be packaged — target config + auth, publish/activate/channel setup, validation + PVT + evidence capture, each as exact clicks or an automated command with recovery. Land the footer: make every manual step executable — full path, every click, each value, expected result and recovery — so anyone can run it at 2am.",
- "<b>Data 360 — what Data Kits move.</b> The one-liner: Data Kits move DEFINITIONS, not operational readiness. Left (supported): data streams / DLOs / stream bundles, DMOs + mappings + relationships, transforms and calculated insights, and — where supported — identity rules / data graphs / segments and search-index / retriever definitions. Right (NOT transported or made ready): source records and uploaded file contents, passwords / tokens / connection secrets, connection / stream / ingestion activation STATE, and completed transforms / chunks / index contents. So after a Data Kit deploys you still have to reconnect, re-ingest, re-run transforms and re-index in the target. Land the footer: coverage varies by release, Data Kit type, connector and feature — activation targets and unsupported types need a separate path, so plan the data path early.",
- "<b>Deployment knowledge check (MCQ).</b> Four questions on shipping. For each: read it, let the room answer, THEN Reveal (or click to grade), then the one-line why. Q1 a successful deploy ≠ serving — publish → activate → connect channels. Q2 the bundle carries the Apex/Flow behind the actions and the agent user's permission set, not just the agent. Q3 org auth URL / JWT lives in the platform's secret store, never the repo or build log. Q4 a failing agent-test gates the merge — red means stop, exactly like a failing Apex test. Q5 deploy is separate from activate for controlled rollout + instant rollback — deploy the new version while the old one still serves, flip, and flip back in seconds if needed.",
- "<b>Thank you.</b> Close on the two take-home lines: test the decision, not the sentence — and treat the agent as metadata, ship it with its dependencies and let the pipeline say no. Thank the room, point them to the resources in chat and the first-week homework, and open the floor for any last questions."
-];
+let i = 0;
 
 const gotoEl = document.getElementById('goto');
 function render(){
   slides.forEach((s,n)=>s.classList.toggle('active', n===i));
   countEl.textContent = '/ '+slides.length;
   if(gotoEl){ gotoEl.value = i+1; gotoEl.max = slides.length; }
-  notesEl.innerHTML = NOTES[i] || '';
   // fade in any .reveal elements on the now-active slide
   slides[i] && slides[i].querySelectorAll('.reveal').forEach((el,n)=>{ setTimeout(()=>el.classList.add('in'), 80*n); });
 }
@@ -1754,7 +1746,6 @@ function toggleTheme(){
   document.getElementById('themebtn').textContent = next==='dark' ? '◑ Light mode' : '◐ Dark mode';
   try{ localStorage.setItem('deckTheme', next);}catch(e){}
 }
-function toggleNotes(){ notesOn=!notesOn; notesEl.classList.toggle('show', notesOn); }
 /* ===== session countdown timer ===== */
 const TIMER_TOTAL=60*60;          // 60:00
 let timerLeft=TIMER_TOTAL, timerId=null;
@@ -1797,11 +1788,31 @@ document.addEventListener('webkitfullscreenchange', ()=>{
   deck.classList.toggle('presenting', !!document.webkitFullscreenElement);
 });
 
+/* slide 15: play the Playwright recording in an in-slide modal (not browser fullscreen) */
+function pwCloseVid(){
+  const m=document.getElementById('pwVidModal'), v=document.getElementById('pwModalVid'), inl=document.getElementById('pwInline');
+  if(!m) return;
+  if(v){ if(inl) inl.currentTime=v.currentTime; v.pause(); }
+  m.classList.remove('open');
+  const z=document.getElementById('pwZoom'); if(z) z.focus();
+}
+(function(){
+  const z=document.getElementById('pwZoom'); if(!z) return;
+  z.addEventListener('click',e=>{
+    e.stopPropagation();
+    const inl=document.getElementById('pwInline'), v=document.getElementById('pwModalVid'), m=document.getElementById('pwVidModal');
+    const t=inl.currentTime; inl.pause();
+    m.classList.add('open');
+    const start=()=>{ try{ v.currentTime=t; }catch(_){} v.play().catch(()=>{}); };
+    if(v.readyState>0) start(); else { v.addEventListener('loadedmetadata',start,{once:true}); v.load(); }
+  });
+})();
+
 /* keyboard */
 document.addEventListener('keydown', e=>{
   if(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;   // don't hijack keys while typing in an input/editor
   const openModal = document.querySelector('.rs-modal.open');
-  if(openModal){ if(e.key==='Escape'){ openModal.classList.remove('open'); e.preventDefault(); } return; }   // modal traps keys; Esc closes
+  if(openModal){ if(e.key==='Escape'){ if(openModal.id==='pwVidModal') pwCloseVid(); else openModal.classList.remove('open'); e.preventDefault(); } return; }   // modal traps keys; Esc closes
   switch(e.key){
     case 'ArrowRight': case 'ArrowDown': case ' ': case 'PageDown': go(1); e.preventDefault(); break;
     case 'ArrowLeft':  case 'ArrowUp':   case 'PageUp': go(-1); e.preventDefault(); break;
@@ -1809,13 +1820,12 @@ document.addEventListener('keydown', e=>{
     case 'End': i=slides.length-1; render(); break;
     case 'f': case 'F': present(); break;
     case 't': case 'T': toggleTheme(); break;
-    case 'n': case 'N': toggleNotes(); break;
   }
 });
 
 /* click navigation (left third = prev, rest = next); ignore clicks on interactive cards */
 stage.addEventListener('click', e=>{
-  if(e.target.closest('.q, .s-chat, .s-trace, .layers, .apex-row, .apex-ctrl, .ex-demo, .pw-res, .scn-grid, .mcq, .mcq-ctrl, .ml-chain, .pxb, .fd-grid, .dopt-tabs, .rs-doc-btn, .rs-modal')) return;   // interactive widgets handle their own clicks
+  if(e.target.closest('.q, .s-chat, .s-trace, .layers, .apex-row, .apex-ctrl, .ex-demo, .pw-res, .mcq, .mcq-ctrl, .ml-chain, .pxb, .fd-grid, .dopt-tabs, .rs-doc-btn, .rs-modal')) return;   // interactive widgets handle their own clicks
   if(document.querySelector('.rs-modal.open')) return;   // don't navigate while the inline modal is open
   const x = e.clientX / window.innerWidth;
   go(x < 0.28 ? -1 : 1);
@@ -2120,35 +2130,6 @@ if(document.getElementById('layerPanel')) showLayer('unit');
     for(const l of lines){out.innerHTML+=l+'\n'; await sleep(130);}
   });
   root.querySelectorAll('[data-cfg]').forEach(cb=>cb.addEventListener('change',()=>{cfg[cb.dataset.cfg]=cb.checked;}));
-})();
-
-/* Slide 20: interactive four-dimension scenario designer (sports concierge examples) */
-(function(){
-  const panel=document.getElementById('dimPanel'), cards=[...document.querySelectorAll('.scn-card')];
-  if(!panel||!cards.length) return;
-  const C={scenario:'var(--sky)',persona:'var(--bluemid)',data:'var(--purple)',outcome:'var(--navy)'};
-  const DIM={
-    scenario:{t:'Scenario — define the goal',
-      d:'What is the user trying to achieve, and where does the journey start and finish? Cover happy paths, ambiguous asks and unsupported requests.',
-      ex:['Discover events in Riyadh under 1,000 SAR','Venue follow-up: seating &amp; smoking policy','Ambiguous: “something for the weekend”','Unsupported: book &amp; pay for seats (out of scope)']},
-    persona:{t:'Persona — represent the user',
-      d:'Who is asking? Capture their context, language, role and permissions — and what they must be denied.',
-      ex:['Parent planning a family outing','Arabic &amp; English speakers','Distracted user, short one-line messages','Denied: another customer’s booking details']},
-    data:{t:'Data — vary the state',
-      d:'Test no / one / many matches, plus incomplete, stale and boundary values, and the integration state behind the agent.',
-      ex:['Zero events within budget','Four events at Al-Noor Arena','Event sold out or past its date','Knowledge article missing for a venue']},
-    outcome:{t:'Outcome — make it observable',
-      d:'Define the acceptable actions and responses — including clarification, refusal, escalation and safe failure handling.',
-      ex:['Right topic: <code>Discover_Sporting_Events</code>','Grounded event cards with citations','Clarify when the budget is missing','Refuse off-topic (e.g. a weather)']}
-  };
-  function show(k){
-    cards.forEach(c=>c.setAttribute('aria-selected', String(c.dataset.dim===k)));
-    panel.style.setProperty('--c', C[k]);
-    const d=DIM[k];
-    panel.innerHTML='<h3>'+d.t+'</h3><p class="pd">'+d.d+'</p><div class="scn-ex">'+d.ex.map(e=>'<div>'+e+'</div>').join('')+'</div>';
-  }
-  cards.forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();show(c.dataset.dim);}));
-  show('scenario');
 })();
 
 /* Slide 24: where your metadata lives — interactive environment chain (ported from fde-metadata-deployment) */
