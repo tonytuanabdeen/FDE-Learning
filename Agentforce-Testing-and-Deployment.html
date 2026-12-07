@@ -566,10 +566,10 @@ html[data-theme="dark"] .metaloc-slide .ml-callout{background:#1A2248; border:1p
 .d360-slide .d360-grid{flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:6px;}
 .d360-slide .d360-left{background:var(--r-surface); border:1px solid var(--r-line); border-left:6px solid var(--r-deploy); border-radius:18px; box-shadow:var(--r-shadow); padding:24px 28px; display:flex; flex-direction:column; gap:20px; overflow:auto;}
 .d360-slide .d360-sec{display:flex; flex-direction:column;}
-.d360-slide .d360-h{font-size:22px; font-weight:800; letter-spacing:-.01em; margin-bottom:14px; color:var(--r-deploy);}
+.d360-slide .d360-h{font-size:22px; font-weight:800; letter-spacing:-.01em; margin-bottom:8px; color:var(--r-deploy);}
 .d360-slide .d360-h.sub{font-size:19px; color:var(--r-ink);}
-.d360-slide .d360-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:11px;}
-.d360-slide .d360-list li{position:relative; padding-left:24px; font-size:16px; line-height:1.55; color:var(--r-ink);}
+.d360-slide .d360-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;}
+.d360-slide .d360-list li{position:relative; padding-left:24px; font-size:15px; line-height:1.45; color:var(--r-ink);}
 .d360-slide .d360-list li::before{content:""; position:absolute; left:3px; top:9px; width:8px; height:8px; border-radius:50%; background:var(--r-deploy);}
 .d360-slide .d360-sec.warn .d360-list li::before{background:var(--r-test);}
 .d360-slide .d360-list .dim{color:var(--r-muted); font-style:italic;}
@@ -1643,12 +1643,15 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
                 <li>Search index and retriever definitions <span class="dim">(where supported)</span></li>
               </ul>
             </div>
-            <div class="d360-sec warn">
-              <div class="d360-h sub">Common dependencies</div>
-              <ul class="d360-list">
-                <li>Some dependencies need extra sequencing, target setup or verification.</li>
-                <li>Package and automate them wherever possible.</li>
-              </ul>
+            <div class="d360-sec warn">              
+              <pre class="code" style="font-size:11px; line-height:1.3; padding:8px 14px; margin:0;"><span class="ttl">manifest/package.xml</span>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;Package xmlns="http://soap.sforce.com/2006/04/metadata"&gt;
+  &lt;types&gt;
+    &lt;members&gt;CustomerKnowledgeKit&lt;/members&gt;
+    &lt;name&gt;DataPackageKitDefinition&lt;/name&gt;
+  &lt;/types&gt;
+  &lt;version&gt;68.0&lt;/version&gt;
+&lt;/Package&gt;</pre>
             </div>
           </div>
           <div class="d360-demo">
@@ -1661,8 +1664,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
             </div>
             <p class="res-vcap">▶ A Data Kit moving <b>definitions</b> between orgs — streams, DMOs and mappings deploy; connection state, records and index contents don’t.</p>
           </div>
-        </div>
-        <div class="d360-foot"><b>Check current coverage:</b> support varies by release, Data Kit type, connector and feature; activation targets and other unsupported types need a separate path.</div>
+        </div>        
       </div>
     </div>
     <div class="pagenum">27</div>
@@ -2315,8 +2317,8 @@ if(document.getElementById('layerPanel')) showLayer('unit');
   const mount=document.getElementById('mcq2'); if(!mount) return;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MCQ=[
-    {q:'A metadata deploy of the agent just succeeded. Is the agent serving customers?',o:['Yes — deploy makes it live immediately','Not yet — it must be published, activated, and connected to channels','Only if it’s a sandbox','Only after a scratch-org refresh'],c:1,w:'Deploy ships the definition; publish → activate → connect make a version serve traffic.'},
-    {q:'Which must travel in the deployment bundle with a NGA agent?',o:['The AiAuthoringBundle only; runtime dependencies are resolved automatically','The agent metadata, referenced Apex/Flow actions, required permissions and dependent resources','Nothing else — dependencies auto-resolve in prod','The agent definition and knowledge articles; permissions are inherited automatically'],c:1,w:'An agent is a bundle: the draft + runtime, the code behind its actions, access and its tests all need to move together.'}, 
+    {q:'A metadata deploy of the agent just succeeded. Is the agent serving customers?',o:['Yes — deploy makes it live immediately','Not yet — it must be published, activated, and connected to channels','Only if it’s a sandbox','Only after a scratch-org refresh'],c:1,w:'Deploy ships the Agent definition; It will not automatically activate it in production.'},
+    {q:'Which must travel in the deployment bundle with a NGA agent?',o:['The AiAuthoringBundle only; runtime dependencies are resolved automatically','The agent metadata, referenced Apex/Flow actions, required permissions and dependent resources','Nothing else — dependencies auto-resolve in prod','The agent definition and knowledge articles; permissions are inherited automatically'],c:1,w:'AiAgentDefinition and AiAgentDefinitionVersion — we can retrieve the Agentforce agent and its associated dependencies. However, when it comes to deployment, all the referenced components and dependencies need to be bundled together.'}, 
     {q:'The metadata deployment succeeds, but the Agentforce automated test stage reports a failure. What happens to promotion?',o:['Continue promotion because the metadata deployment completed successfully','Block promotion until the failing agent tests are investigated and pass','It retries forever','It rolls back the whole org'],c:1,w:'Deployment validates metadata delivery; agent tests validate behaviour. A failed quality gate must prevent promotion until the issue is resolved and the required tests pass. Red means stop.'},
     {q:'Why separate “deploy” from “activate” for an agent version?',o:['It’s a licensing requirement','For controlled rollout and instant rollback — a new version can be deployed while the old one still serves','To save credits','Activation is automatic anyway'],c:1,w:'Deliberate activation is your blue/green: flip to the new version, flip back in seconds if sessions look wrong.'}
   ];
