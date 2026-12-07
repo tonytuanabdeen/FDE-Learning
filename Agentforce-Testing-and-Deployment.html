@@ -840,7 +840,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
           <div class="card" style="border-top:5px solid var(--test)">
             <div style="font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--head)">30<span style="font-size:16px; font-weight:500; color:var(--muted)"> min</span></div>
             <div class="ct" style="margin:6px 0 2px">Testing Agentforce agents</div>
-            <ul class="bul" style="font-size:14.5px"><li>Why agentic testing is different</li><li>Six layers of agent testing</li><li>The testing toolbox &amp; tools</li><li>Designing effective test coverage</li></ul>
+            <ul class="bul" style="font-size:14.5px"><li>Why agentic testing is different</li><li>Six layers of agent testing</li><li>The testing toolbox &amp; tools</li></ul>
           </div>
           <div class="card" style="border-top:5px solid var(--deploy)">
             <div style="font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--head)">20<span style="font-size:16px; font-weight:500; color:var(--muted)"> min</span></div>
@@ -1186,7 +1186,53 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
     <div class="pagenum">13</div>
   </section>
 
-  <!-- =================== SLIDE 14 — ACT =================== -->   
+  <!-- =================== SLIDE 14 — AUTOMATED TESTING (PYTHON + YAML) =================== -->
+  <section class="slide tdt-slide ref-adlc pw-slide">
+    <div class="refcard2">
+      <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
+      <h1 class="title">Automated testing w/ Python &amp; YAML</h1>
+      <div class="tdt-legend tgt-rail">
+        <span class="tgt-label">&nbsp;</span>
+        <span class="tgt-chip credits">Credits: yes</span>
+        <span class="tgt-chip data">Data: may write</span>
+      </div>
+      <p class="sub">Same idea as the CSV suite — but run by a process on every change</p>
+      <div class="body">
+        <div style="display:grid; grid-template-columns:0.95fr 1.05fr; gap:18px; align-items:start">
+          <div style="display:flex; flex-direction:column; gap:14px">
+            <div class="card" style="border-top: 5px solid var(--test);">
+              <div class="ct" style="margin-bottom:8px">Tests as plain text, run by a script</div>
+              <ul class="bul"><li>A YAML file lists questions &amp; expected results</li><li>A Python script sends each to the agent and prints PASS / FAIL</li><li>Assert on topic, action &amp; key facts — not exact wording</li><li>Run locally, then in CI <span class="mono" style="font-size:13px">smoke</span> (every PR) and <span class="mono" style="font-size:13px">full</span> (nightly)</li></ul></div>            
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px">            
+            <div>
+              <pre class="code"><span class="ttl">bash</span><span class="cmt"># tests as code — the FDE workflow</span>
+<span class="kw">sf agent generate test-spec</span> <span class="cmt">#creates a local YAML test specification file</span>
+<span class="kw">sf agent test create</span> --spec <span class="str">tests/sports-concierge.yaml</span>
+<span class="kw">sf agent test run</span> --api-name <span class="str">Service_Agent_Tests \</span>
+--wait <span class="str">15</span> --result-format <span class="str">json</span></pre>            
+                <div class="note" style="margin-top:12px">The YAML spec becomes <span class="mono">AiEvaluationDefinition</span> metadata — so tests are versioned and deployed alongside the agent.</div>
+            </div>
+          </div>          
+        </div>
+        <div class="ex-demo yaml-demo">
+          <div class="ex-dhead" style="margin-top: 20px;"><h3>Demo 3 — Headless YAML runner</h3><span class="ex-live">LIVE DEMO</span><span class="ex-sim">Simulated runner · edit the YAML</span></div>
+          <div class="ex-toggles">
+            <label class="ex-chk"><input type="checkbox" data-cfg="guardrail" checked> Guardrail: refuse off-topic requests</label>
+            <label class="ex-chk"><input type="checkbox" data-cfg="noise"> Non-deterministic agent</label>
+            <button class="ex-btn-pri" id="d3run" type="button">Run tests</button>
+          </div>
+          <div class="yaml-body">
+            <textarea class="ex-ed" id="d3yaml" spellcheck="false" aria-label="YAML test file"></textarea>
+            <div class="ex-term" id="d3out"><span class="dim">Press Run tests.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pagenum">14</div>
+  </section>  
+
+  <!-- =================== SLIDE 15 — ACT =================== -->   
   <section class="slide tdt-slide ref-adlc act-slide trust-slide">
     <div class="refcard2">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1225,10 +1271,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>      
         <div class="note" style="margin-top:25px; border-left:4px solid var(--deploy); padding-left:12px"><span class="k">ℹ️ FDE only</span> Built by our FDE colleague <strong>Giuseppe Cardace</strong> — an intended for FDE use only. Not an official Salesforce product.</div>
     </div>
-    <div class="pagenum">14</div>
+    <div class="pagenum">15</div>
   </section>
 
-  <!-- =================== SLIDE 15 — PLAYWRIGHT =================== -->
+  <!-- =================== SLIDE 16 — PLAYWRIGHT =================== -->
   <section class="slide tdt-slide ref-adlc pw-slide">
     <div class="refcard2">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1296,54 +1342,8 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">15</div>
-  </section>
-
-  <!-- =================== SLIDE 16 — AUTOMATED TESTING (PYTHON + YAML) =================== -->
-  <section class="slide tdt-slide ref-adlc pw-slide">
-    <div class="refcard2">
-      <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
-      <h1 class="title">Automated testing w/ Python &amp; YAML</h1>
-      <div class="tdt-legend tgt-rail">
-        <span class="tgt-label">&nbsp;</span>
-        <span class="tgt-chip credits">Credits: yes</span>
-        <span class="tgt-chip data">Data: may write</span>
-      </div>
-      <p class="sub">Same idea as the CSV suite — but run by a process on every change</p>
-      <div class="body">
-        <div style="display:grid; grid-template-columns:0.95fr 1.05fr; gap:18px; align-items:start">
-          <div style="display:flex; flex-direction:column; gap:14px">
-            <div class="card" style="border-top: 5px solid var(--test);">
-              <div class="ct" style="margin-bottom:8px">Tests as plain text, run by a script</div>
-              <ul class="bul"><li>A YAML file lists questions &amp; expected results</li><li>A Python script sends each to the agent and prints PASS / FAIL</li><li>Assert on topic, action &amp; key facts — not exact wording</li><li>Run locally, then in CI <span class="mono" style="font-size:13px">smoke</span> (every PR) and <span class="mono" style="font-size:13px">full</span> (nightly)</li></ul></div>            
-          </div>
-          <div style="display:flex; flex-direction:column; gap:12px">            
-            <div>
-              <pre class="code"><span class="ttl">bash</span><span class="cmt"># tests as code — the FDE workflow</span>
-<span class="kw">sf agent generate test-spec</span> <span class="cmt">#creates a local YAML test specification file</span>
-<span class="kw">sf agent test create</span> --spec <span class="str">tests/sports-concierge.yaml</span>
-<span class="kw">sf agent test run</span> --api-name <span class="str">Service_Agent_Tests \</span>
---wait <span class="str">15</span> --result-format <span class="str">json</span></pre>            
-                <div class="note" style="margin-top:12px">The YAML spec becomes <span class="mono">AiEvaluationDefinition</span> metadata — so tests are versioned and deployed alongside the agent.</div>
-            </div>
-          </div>          
-        </div>
-        <div class="ex-demo yaml-demo">
-          <div class="ex-dhead" style="margin-top: 20px;"><h3>Demo 3 — Headless YAML runner</h3><span class="ex-live">LIVE DEMO</span><span class="ex-sim">Simulated runner · edit the YAML</span></div>
-          <div class="ex-toggles">
-            <label class="ex-chk"><input type="checkbox" data-cfg="guardrail" checked> Guardrail: refuse off-topic requests</label>
-            <label class="ex-chk"><input type="checkbox" data-cfg="noise"> Non-deterministic agent</label>
-            <button class="ex-btn-pri" id="d3run" type="button">Run tests</button>
-          </div>
-          <div class="yaml-body">
-            <textarea class="ex-ed" id="d3yaml" spellcheck="false" aria-label="YAML test file"></textarea>
-            <div class="ex-term" id="d3out"><span class="dim">Press Run tests.</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
     <div class="pagenum">16</div>
-  </section>  
+  </section>
 
   <!-- =================== SLIDE 17 — FOUR-QUESTION KNOWLEDGE CHECK (MCQ) =================== -->
   <section class="slide ref-adlc mcq-slide">
