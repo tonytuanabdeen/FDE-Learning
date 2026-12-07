@@ -314,7 +314,7 @@ html[data-theme="dark"] .layers-slide{--l-teal:#34c6c6; --l-brand:#5c92ff; --l-v
 /* slide 16 — Demo 2: CSV suite (dark grid panel, matches slide 15) */
 .ex-sum{font-size:12.5px; color:var(--r-muted); font-weight:700;}
 .ex-sum .ok{color:#1F8F5F;} .ex-sum .bad{color:#C0392B;}
-.ex-grid{height:210px; overflow:auto; background:#141A3C; border:1px solid rgba(255,255,255,.10); border-radius:14px; padding:8px; box-shadow:0 12px 30px rgba(10,14,40,.28);}
+.ex-grid{overflow:auto; background:#141A3C; border:1px solid rgba(255,255,255,.10); border-radius:14px; padding:8px; box-shadow:0 12px 30px rgba(10,14,40,.28);}
 .ex-grid table{border-collapse:collapse; width:100%; font-size:11.5px; color:#E7ECFA;}
 .ex-grid th{background:#1D2550; color:#fff; text-align:left; padding:6px 8px; font-weight:700; position:sticky; top:0; z-index:1; white-space:nowrap;}
 .ex-grid td{border-bottom:1px solid rgba(255,255,255,.10); padding:4px 6px; vertical-align:middle;}
@@ -619,6 +619,7 @@ html[data-theme="dark"] .metaloc-slide .ml-callout{background:#1A2248; border:1p
 .mcq-slide .mcq-ctrl{display:flex; align-items:center; gap:10px; margin-top:12px;}
 .mcq-slide .mcq-btn{border:1px solid var(--r-line); background:var(--r-surface); color:var(--r-ink); border-radius:9px; padding:8px 16px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;}
 .mcq-slide .mcq-btn.pri{background:var(--r-deploy); color:#fff; border-color:var(--r-deploy);}
+.mcq-slide .mcq-btn:disabled{opacity:.4; cursor:not-allowed;}
 .ref-adlc h2{font-size:34px; font-weight:700; letter-spacing:-.02em; line-height:1.15; color:var(--r-ink); margin:0 0 6px; max-width:28ch;}
 .ref-adlc .lede{font-size:20px; color:var(--r-muted); margin:15px 0; max-width:60ch;}
 .ref-adlc .adlc{display:grid; grid-template-columns:450px 1fr; gap:34px; align-items:center; flex:1;}
@@ -826,7 +827,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <div class="lede tagline"><span class="t"><i>Prove it,</i></span><span class="d"> <i>then ship it.</i></span></div>      
       <div class="presenter">
         <img class="pf-avatar" src="images/tuan.png" alt="Tuan Abdeen">
-        <div class="pf-meta"><b>Tuan Abdeen</b><span>Senior Forwared Deployed Engineer | CTA, Salesforce</span></div>
+        <div class="pf-meta"><b>Tuan Abdeen</b><span>Senior, Forwared Deployed Engineer | CTA, Salesforce</span><span>EMEA South Builders Onboarding Overlay</span></div>        
       </div>
     </div>
     <div class="pagenum">1</div>
@@ -1060,7 +1061,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
               <li>Requires continuous validation</li>
             </ul>
           </div>
-          <img class="tdt-stack" src="images/Probabilistic.png" alt="Effort: testing is continuous throughout">
+          <img class="tdt-stack" src="images/Probabilistic.png" alt="Animated effort stack: design &amp; build, then repeated 5% testing and deployment iterations continuously throughout">
         </div>      
       </div> 
     </div>    
@@ -1163,7 +1164,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <h1 class="title">Batch / bulk testing</h1>
       <div class="tdt-legend tgt-rail">
         <span class="tgt-label">Agent + evaluator runtime</span>
-        <span class="tgt-chip credits">Credits: yes</span>
+        <span class="tgt-chip credits">Credits: unmetered</span>
         <span class="tgt-chip data">Data: may write</span>
       </div>
       <p class="sub">Agentforce Testing Center — one suite, hundreds of utterances, a scored grid</p>          
@@ -1173,12 +1174,9 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
             <div class="ct" style="margin-bottom:8px">How it works</div>
             <ul class="bul"><li>Lives as a tab in Agentforce Studio</li><li>Each case asserts expected subagent, actions &amp; outcome</li><li>Scorers: accuracy, completeness, coherence, conciseness, latency, instruction adherence</li><li>Run history compares quality across agent versions</li></ul></div>
           <div>
-            <pre class="code"><span class="ttl">bash</span><span class="cmt"># tests as code — the FDE workflow</span>
-<span class="kw">sf agent generate test-spec</span>
-<span class="kw">sf agent test create</span> --spec <span class="str">tests/sports-concierge.yaml</span>
-<span class="kw">sf agent test run</span> --api-name <span class="str">Service_Agent_Tests \</span>
---wait <span class="str">15</span> --result-format <span class="str">json</span></pre>
-            <div class="note" style="margin-top:12px">The YAML spec becomes <span class="mono">AiEvaluationDefinition</span> metadata — so tests are versioned and deployed alongside the agent.</div>
+            <div class="code" style="background:var(--code-bg); border-radius:12px; padding:12px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center;">
+              <img src="images/Batch-Testing.gif" alt="Screen recording: running a CSV batch test suite in Agentforce Testing Center" style="width:100%; height:215px; border-radius:8px; display:block;">
+            </div>            
           </div>
         </div>
         <div class="ex-demo">
@@ -1317,10 +1315,11 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
           <div style="display:flex; flex-direction:column; gap:12px">            
             <div>
               <pre class="code"><span class="ttl">bash</span><span class="cmt"># tests as code — the FDE workflow</span>
-<span class="kw">sf agent generate test-spec</span>
+<span class="kw">sf agent generate test-spec</span> <span class="cmt">#creates a local YAML test specification file</span>
 <span class="kw">sf agent test create</span> --spec <span class="str">tests/sports-concierge.yaml</span>
 <span class="kw">sf agent test run</span> --api-name <span class="str">Service_Agent_Tests \</span>
 --wait <span class="str">15</span> --result-format <span class="str">json</span></pre>            
+                <div class="note" style="margin-top:12px">The YAML spec becomes <span class="mono">AiEvaluationDefinition</span> metadata — so tests are versioned and deployed alongside the agent.</div>
             </div>
           </div>          
         </div>
@@ -1718,28 +1717,7 @@ const countEl= document.getElementById('count');
 const notesEl= document.getElementById('notes');
 let i = 0, notesOn = false;
 
-const NOTES = [
- "<b>Opening (~60s).</b> Establish credibility and name the topic. \"I'm a Salesforce CTA — ~400 globally — and an FDE in the Middle East. Today: Testing & Deployment.\" Pitch to leadership (confidence, governance) and engineers (patterns, CLI, trade-offs). Two take-home lines: test the decision not the sentence; treat the agent as metadata.",
- "<b>Agenda.</b> Two parts on one shared foundation. Context first (overview, ADLC, WISMO, why testing matters). Format: demos interleaved + a knowledge check. Give the two take-home lines up front.",
- "<b>Section divider (~15s).</b> Three things set the frame: lifecycle position, the reusable scenario, and why agentic testing needs a different mindset.",
- "<b>ADLC ring.</b> The lifecycle is a LOOP, not a line — production signals feed new tests and new versions. Click each phase to read its job and tooling. Unlike the SDLC it doesn't end at release: deploy is day one, and monitoring output becomes the next round of test cases. Today we zoom into the two highlighted phases — Test & validate and Deploy & release.",
- "<b>WISMO.</b> The thread for every demo. React UI on Experience Cloud → headless Service Agent via Agent API → Orders/Cases/knowledge. Headless + React forces real channel testing (iframe). Scope out loud: NOT design/build — it's test, validate, release, operate.",
- "<b>Why it matters.</b> Testing and deployment are where trust is won or lost. Left column: testing earns the right to ship — agents reason their own path, actions write real CRM data, customers see output directly. Right column: deployment keeps us repeatable — an agent is linked metadata, one missing dependency breaks it, versioning/rollback must be scripted. Land the team rule: no customer-facing channel without a passing suite and a sandbox-rehearsed deploy. Share an anonymised go-live-delay story.",
- "<b>Section divider.</b> Repeat: \"We test the decision, not just the sentence.\" Into goals.",
- "<b>Goals.</b> Define \"good\" before showing tools. Give a one-line failure story per goal: flaky refund path; made-up refund window; leaking another customer's order; apologised but never cancelled. These six become acceptance criteria.",
- "<b>Why testing matters in agentic AI.</b> Frame the stakes for leadership: when agents are customer-facing, every response shapes brand trust — one inconsistent reply can erode years of it. Walk the four risks: customer-facing risk (every turn is a brand moment), regulatory exposure (compliance/legal), adoption velocity (trust gaps stall rollout), operational cost (late defects cost exponentially more). Close on: agent reliability isn't optional — it's a must.",
- "<b>Traditional testing doesn't work for agents.</b> Contrast the two panels. Traditional software is deterministic — same input → same output, test once/trust forever, end-of-cycle validation, stable baselines; testing is one concentrated block (50/20/30 bar). Agentic AI is non-deterministic — same input → variable outputs, behaviour drifts as models evolve, late testing = late surprises; testing must be woven continuously through the lifecycle (the interleaved bar). Land it: we need a new testing paradigm — built for agents, not for code.",
- "<b>Agents aren't Apex.</b> The core idea before tooling. Click \"Ask 5 times\": the Apex column always exact-matches (deterministic), the agent column varies wording each run — so an exact-string check fails even when the answer is right, while a key-fact check passes. This is why agent tests assert topic, action and key facts, not exact strings, and why we repeat tests and track pass-rate.",
- "<b>Six layers of agent testing.</b> Walk the layers bottom to top: cheap and deterministic first (Unit, Functional), then richer and more realistic (Batch, Conversation, UI/channel), then adversarial (Red team) and Automated/continuous. Click each tab to show what it proves, the tools and when to run it. Each following slide expands one layer. Nuance: keep deterministic logic OUT of the LLM, then unit-test it.",
- "<b>Subsection divider.</b> Shift from strategy to tooling. Frame tools as an end-to-end workflow; deep-dive the ones with demos.",
- "<b>Manual exploration (Demo 1, ~90s).</b> Fastest loop, weakest memory. Simulation isolates from org data; live runs real actions on sandbox data. Read the trace every time. Demo: ask \"When is the Desert Lions match?\" → show trace (Discover_Sporting_Events) → ask a venue question (smoking / NL1 seating) → untick the guardrail and ask the weather to force an out-of-scope answer → re-tick. \"That out-of-scope answer is now a test case.\" Memory: ask \"how much are tickets?\" and watch the event carry over. Recovery: if live is slow, use the recording.",
- "<b>Batch/bulk (Demo 2, ~2 min).</b> One suite, hundreds of utterances, scored, comparable across versions. Three ways to create cases; sandboxes only (credits + CRM writes). Tests as code: YAML → AiEvaluationDefinition, junit for CI. Demo: generate ~20 cases, edit two, add a negative, run, open a FAILING result + scorer, compare runs. \"AI cases are a starting point — review like code.\"",
- "<b>ACT — multi-turn evaluation.</b> internal practice tool for multi-turn evaluation. Left — DEFINE & SIMULATE: personas (background/goal/style), scenarios with context + custom variables, Autopilot generates multi-turn user responses, playlists scale agent × persona × scenario. Right — EVALUATE & VERIFY: deterministic field checks + model-based criteria, Responsible AI / business rules / conversational goals, transcript + before/after state snapshots, captured SF record changes roll back after chat. Use for state, tone, correction, social engineering, routing, complex goals — verify credits and external side effects before playlists.",
- "<b>Playwright (Demo 3, ~90s).</b> Testing Center checks the brain; Playwright checks what the customer sees (iframe, rich content, handoff). Assert loosely on text, strictly on UI. Capture the iframe selector with codegen. Demo headed: pass → forced failure → trace viewer. Flakiest demo — drop first if behind (keep the slide).",
- "<b>Automated testing (Python &amp; YAML).</b> Same idea as the CSV suite, run by a robot. A YAML file lists utterances + expected topic/action/key-facts; a Python script (Agent API or CLI) runs them, prints PASS/FAIL and exits non-zero so CI can gate the merge. Key moves: assert on meaning not exact strings; run each case N times and pass at a threshold (e.g. 4/5) to tolerate non-determinism; tag smoke vs full; Keep credentials in env vars, never in the repo.",
- "<b>Subsection divider.</b> Pivot from 'which tool' to 'what to test'. Counter the trap: coverage = diversity of scenarios/personas/data/outcomes, not number of prompts.",
- "<b>Designing scenarios.</b> Systematic variation across Scenario, Persona, Data, Outcome. Walk each with WISMO. Leave them a number: 5 happy / 3 edge / 2 negative per subagent, vary tone/typos/language, run each suite more than once. Boundary trio: allowed, denied, manipulated.",
- "<b>Four-question knowledge check (MCQ).</b> Four multiple-choice questions on testing. For each: read it, let the room answer in chat/poll, THEN Reveal (or click an option to grade instantly), then give the one-line why. Use Prev/Next; keep it tight (~1 min each). Q1 exact-string → non-deterministic; Q2 runAs → agent user's real permissions; Q3 Testing Center → sandboxes only; Q4 new model, no commit → scheduled runs + monitoring; Q5 iframe/handoff/rich content → Playwright.",
+const NOTES = [     
  "<b>Section divider — Part 3: Agentic Deployment.</b> Pivot from testing to shipping. The frame: deployment starts with metadata, and an agent is metadata — a bundle of linked components (Bot/BotVersion, topics, actions, the Apex/Flow behind them, the agent user's permission set, and its tests) that must move together, or the agent lands broken.",
  "<b>An agent is a bundle of metadata.</b> Walk the table top to bottom. AiAuthoringBundle = the DRAFT .agent file, reviewed in a PR. AiAgentDefinition = agent-level runtime (type, description, context variables, settings). AiAgentDefinitionVersion = version config — planner, subagents, actions — immutable once committed, one active. GenAiPromptTemplate = prompt templates actions call. AiEvaluationDefinition = Testing Center suites that ship WITH the agent. Dependencies = Apex, Flow, objects/fields, permission sets, Data Library / Data Cloud. Key message: these move TOGETHER — miss one and the deploy fails or, worse, deploys an agent that silently can't act. Draft lives in AiAuthoringBundle; runtime is created on commit and is immutable — which makes rollback reliable. Needs API v66.0+; verify type names against the Move-an-agent guide / Metadata Coverage Report.",
  "<b>Where your metadata lives.</b> Walk the chain left to right — click each stop. Scratch org: disposable, built from the repo, starts empty so it proves your source is complete. Developer sandbox: prod metadata, little/no data, daily refresh — build & break-fix. Integration/QA: Developer Pro or Partial Copy where merged work meets other changes. UAT/staging: Full sandbox, complete copy, 29-day refresh — final validation. Production: live users, deploys need tests, agree a window + approver, never edit directly. Land the callout: version control is the source of truth — orgs are places to run it; never treat production as the master copy.",
@@ -2054,7 +2032,7 @@ if(document.getElementById('layerPanel')) showLayer('unit');
       const csv='Utterance,Expected Topic,Expected Actions,Expected Response\n'+rows.map(r=>[r.u,r.t,r.a==='none'?'':'"[""'+r.a+'""]"',r.r].map(x=>/,/.test(x)&&x[0]!=='"'?'"'+x+'"':x).join(',')).join('\n');
       wrap.innerHTML='<pre>'+esc(csv)+'</pre>'; return;
     }
-    wrap.innerHTML='<table><thead><tr><th>Utterance</th><th>Exp. Topic</th><th>Exp. Action</th><th>Response contains</th><th>Topic</th><th>Action</th><th>Resp.</th></tr></thead><tbody>'+
+    wrap.innerHTML='<table><thead><tr><th>Utterance</th><th>Exp. Sub-Agent</th><th>Exp. Action</th><th>Response contains</th><th>Topic</th><th>Action</th><th>Resp.</th></tr></thead><tbody>'+
       rows.map((r,i)=>{const x=res[i];const b=k=>x?'<span class="ex-pf '+(x[k]?'pass':'fail')+'">'+(x[k]?'pass':'fail')+'</span>':'<span class="ex-pf skip">-</span>';
       return '<tr><td><input data-i="'+i+'" data-k="u" value="'+esc(r.u)+'"></td><td><input data-i="'+i+'" data-k="t" value="'+esc(r.t)+'"></td><td><input data-i="'+i+'" data-k="a" value="'+esc(r.a)+'"></td><td><input data-i="'+i+'" data-k="r" value="'+esc(r.r)+'"></td><td>'+b('t')+'</td><td>'+b('a')+'</td><td>'+b('r')+'</td></tr>';}).join('')+
       '</tbody></table>';
@@ -2342,6 +2320,7 @@ if(document.getElementById('layerPanel')) showLayer('unit');
       m.o.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'"><span class="key">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>').join('')+
       '</div><div class="why-ans"><b>Why:</b> '+esc(m.w)+'</div>';
     if(graded[qi]!=null)applyGrade(graded[qi]);
+    document.getElementById('q1next').disabled=(qi===MCQ.length-1);
   }
   mount.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('.opt');if(!b||graded[qi]!=null)return;applyGrade(+b.dataset.i);});
   document.getElementById('q1reveal').addEventListener('click',e=>{e.stopPropagation();if(graded[qi]==null)applyGrade(MCQ[qi].c);});
