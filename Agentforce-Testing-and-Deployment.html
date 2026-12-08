@@ -224,22 +224,19 @@ html[data-theme="dark"] .goals-slide .goal-card{border:1px solid var(--r-line); 
 .tdt-slide .tdt-card.dark .tdt-bar{outline:2px solid rgba(255,255,255,.15);}
 .tdt-slide .tdt-foot{position:absolute; left:58px; right:58px; bottom:36px; text-align:center;
   font-style:italic; font-weight:700; font-size:20px; color:var(--r-deploy);}
-/* Slide 12 — Six layers of agent testing (interactive tabs + panel, ported from onboarding reference) */
+/* Slide 11 — Seven layers of agent testing (card grid, from hand sketch) */
 .layers-slide{--l-teal:#0a8f8f; --l-brand:#1d64f2; --l-violet:#6b4de6; --l-coral:#d23b22; --l-green:#15875a; --l-yellow:#FFB13B}
 html[data-theme="dark"] .layers-slide{--l-teal:#34c6c6; --l-brand:#5c92ff; --l-violet:#9d8bff; --l-coral:#ff8a70; --l-green:#54d191;}
-.layers-slide .layers{flex:1; min-height:0; margin-top:14px; display:grid; grid-template-columns:400px 1fr; gap:24px;}
-.layers-slide .layer-list{display:flex; flex-direction:column; gap:8px;}
-.layers-slide .layer-list button{flex:1; display:flex; justify-content:space-between; align-items:center; gap:10px;
-  text-align:left; border:1px solid var(--r-line); border-left:4px solid var(--lc,var(--r-line)); background:var(--r-surface-2); color:var(--r-ink);
-  border-radius:10px; padding:10px 16px; font-family:inherit; font-weight:700; font-size:16px; cursor:pointer; transition:background .15s;}
-.layers-slide .layer-list button span{font-weight:400; font-size:13px; color:var(--r-muted); text-align:right;}
-.layers-slide .layer-list button[aria-selected="true"]{background:#2E6BE6; color:#fff; border-color:#2E6BE6; border-left-color:var(--lc,#2E6BE6);}
-.layers-slide .layer-list button[aria-selected="true"] span{color:rgba(255,255,255,.85);}
-.layers-slide .layer-panel{background:var(--r-surface-2); border:1px solid var(--r-line); border-radius:12px; padding:24px 28px;}
-.layers-slide .layer-panel h3{font-size:26px; font-weight:800; letter-spacing:-.02em; color:var(--r-ink); margin:0 0 16px;}
-.layers-slide .layer-panel p{font-size:16px; color:var(--r-ink); line-height:1.5; margin:0 0 12px;}
-.layers-slide .layer-panel p:last-child{margin-bottom:0;}
-.layers-slide .layer-panel p b{color:#2E6BE6;}
+.layers-slide .lyr-grid{flex:1; min-height:0; margin-top:16px; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:18px;}
+.layers-slide .lyr-card{display:flex; flex-direction:column; background:var(--r-surface-2); border:1px solid var(--r-line); border-top:5px solid var(--lc); border-radius:14px; padding:16px 20px; box-shadow:var(--r-shadow);}
+.layers-slide .lyr-n{width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-size:18px; font-weight:800; color:#fff; background:var(--lc); margin-bottom:8px;}
+.layers-slide .lyr-t{font-size:26px; font-weight:800; letter-spacing:-.02em; color:var(--r-ink); line-height:1.15;}
+.layers-slide .lyr-s{font-size:15px; font-weight:700; color:var(--lc); margin-top:3px;}
+.layers-slide .lyr-d{font-size:17px; color:var(--r-ink); line-height:1.45; margin-top:20px;}
+.layers-slide .lyr-pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px; border:1px solid var(--r-line); border-radius:18px; background:var(--r-surface);}
+.layers-slide .lyr-pair .lyr-card{box-shadow:none; padding:12px 14px;}
+.layers-slide .lyr-pair .lyr-t{font-size:22px;}
+.layers-slide .lyr-pair .lyr-d{font-size:14px;}
 /* Slide 12 — Agents aren't Apex (ported from Interactive Deck): two dark compare panels + "ask 5 times" */
 .apex-slide .apex-row{flex:1; min-height:0; margin-top:14px; display:flex; gap:20px;}
 .apex-slide .apex-col{flex:1; min-width:0; background:#141A3C; border:1px solid rgba(255,255,255,.10);
@@ -554,6 +551,8 @@ html[data-theme="dark"] .metaloc-slide .ml-callout{background:#1A2248; border:1p
 .thanks .thx{text-align:center; z-index:3;}
 .thanks .thx h1{font-size:134px; font-weight:800; letter-spacing:-.03em; line-height:.94; color:#fff;}
 .thanks .thx-sub{margin-top:26px; font-size:24px; font-weight:600; color:#D7E0FF; letter-spacing:.01em;}
+.thanks .thx-sub .t{background: linear-gradient(100deg, #FCC003, #FFE07A); -webkit-background-clip: text; background-clip: text; color: transparent;}
+.thanks .thx-sub .d{background: linear-gradient(100deg, #90D0FE, #2E8BFF); -webkit-background-clip: text; background-clip: text; color: transparent;}
 .thanks .spark{position:absolute; color:#FFD54A; z-index:2; filter:drop-shadow(0 3px 10px rgba(0,0,0,.28)); animation:sparkle 3.4s ease-in-out infinite;}
 .thanks .s1{font-size:38px; top:28%; right:25%; animation-delay:0s;}
 .thanks .s2{font-size:22px; top:22%; right:21%; animation-delay:.5s;}
@@ -840,7 +839,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
           <div class="card" style="border-top:5px solid var(--test)">
             <div style="font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--head)">30<span style="font-size:16px; font-weight:500; color:var(--muted)"> min</span></div>
             <div class="ct" style="margin:6px 0 2px">Testing Agentforce agents</div>
-            <ul class="bul" style="font-size:14.5px"><li>Why agentic testing is different</li><li>Six layers of agent testing</li><li>The testing toolbox &amp; tools</li></ul>
+            <ul class="bul" style="font-size:14.5px"><li>Why agentic testing is different</li><li>Seven layers of agent testing</li><li>The testing toolbox &amp; tools</li></ul>
           </div>
           <div class="card" style="border-top:5px solid var(--deploy)">
             <div style="font-size:40px; font-weight:800; letter-spacing:-.03em; color:var(--head)">20<span style="font-size:16px; font-weight:500; color:var(--muted)"> min</span></div>
@@ -1085,21 +1084,21 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
     <div class="pagenum">10</div>
   </section>
 
-  <!-- =================== SLIDE 11 — SIX LAYERS OF AGENT TESTING =================== -->
+  <!-- =================== SLIDE 11 — SEVEN LAYERS OF AGENT TESTING =================== -->
   <section class="slide ref-adlc layers-slide">
     <div class="refcard2">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
-      <h2>Six layers of agent testing</h2>      
-      <div class="layers">
-        <div class="layer-list" role="tablist" aria-label="Testing layers">
-          <button role="tab" data-l="unit" style="--lc:var(--l-teal)">Unit <span>Apex, flows, prompts</span></button>
-          <button role="tab" data-l="func" style="--lc:var(--l-teal)">Functional <span>Builder preview</span></button>
-          <button role="tab" data-l="batch" style="--lc:var(--l-brand)">Batch <span>Testing Center</span></button>
-          <button role="tab" data-l="conv" style="--lc:var(--l-yellow)">Conversation <span>Multi-turn personas</span></button>
-          <button role="tab" data-l="ui" style="--lc:var(--l-violet)">UI and channel <span>Playwright</span></button>
-          <button role="tab" data-l="ci" style="--lc:var(--l-coral)">Automated &amp; continuous <span>CI and schedules</span></button>
+      <h2>Seven layers of agent testing</h2>
+      <div class="lyr-grid">
+        <div class="lyr-card" style="--lc:var(--l-teal)"><span class="lyr-n">1</span><div class="lyr-t">Functional</div><div class="lyr-s">Agent Builder preview</div><div class="lyr-d">Given a real request, the agent routes to the right subagent and calls the right action.</div></div>
+        <div class="lyr-card" style="--lc:var(--l-brand)"><span class="lyr-n">2</span><div class="lyr-t">Batch</div><div class="lyr-s">Agentforce Testing Center | CSV</div><div class="lyr-d">Hundreds of utterances checked for subagent, action and outcome, with quality scorers.</div></div>
+        <div class="lyr-card" style="--lc:var(--l-coral)"><span class="lyr-n">3</span><div class="lyr-t">Automated &amp; continuous</div><div class="lyr-s">Python | YAML | Testing Center | CICD</div><div class="lyr-d">Quality holds over time — even when the model, data or knowledge changes without a commit.</div></div>
+        <div class="lyr-card" style="--lc:#CE9A53"><span class="lyr-n" style="color:#1a1a1a">4</span><div class="lyr-t">Multi-turn Conversational</div><div class="lyr-s">Agentforce Conversational Testing</div><div class="lyr-d">Multi-turn dialogues hold context, handle clarifications and recover from mistakes.</div></div>
+        <div class="lyr-card" style="--lc:var(--l-violet)"><span class="lyr-n">5</span><div class="lyr-t">UI &amp; channel</div><div class="lyr-s">Playwright</div><div class="lyr-d">What customers see: chat widget, handoff, rich content, LWC panels.</div></div>
+        <div class="lyr-pair">
+          <div class="lyr-card" style="--lc:#3A1713"><span class="lyr-n">6</span><div class="lyr-t">Voice</div><div class="lyr-s">Benchmark</div><div class="lyr-d">Spoken interactions measured against a baseline.</div></div>
+          <div class="lyr-card" style="--lc:#B46333"><span class="lyr-n">7</span><div class="lyr-t">Custom evals</div><div class="lyr-s">Your own criteria</div><div class="lyr-d">Evaluations built from the customer's own success measures.</div></div>
         </div>
-        <div class="layer-panel" id="layerPanel" aria-live="polite"></div>
       </div>
     </div>
     <div class="pagenum">11</div>
@@ -1109,7 +1108,7 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
   <section class="slide tdt-slide ref-adlc">
     <div class="refcard2">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
-      <h1 class="title">Manual exploration</h1>
+      <h1 class="title">Manual functional exploration</h1>
       <div class="tdt-legend tgt-rail">
         <span class="tgt-label">Target-org runtime</span>
         <span class="tgt-chip credits">Credits: yes</span>
@@ -1345,7 +1344,43 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
     <div class="pagenum">16</div>
   </section>
 
-  <!-- =================== SLIDE 17 — FOUR-QUESTION KNOWLEDGE CHECK (MCQ) =================== -->
+  <!-- =================== SLIDE 17 — BONUS: VOICE & CUSTOM EVAL TESTING =================== -->
+  <section class="slide tdt-slide ref-adlc act-slide trust-slide">
+    <div class="refcard2">
+      <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
+      <h1 class="title">Bonus slide: Voice &amp; Custom Eval Testing</h1>       
+      <p class="sub">Go beyond Testing Center — voice benchmarks and customer-defined evals</p>
+      <div class="body" style="display:flex; flex-direction:column">
+        <div class="act-grid">
+          <div class="card act-card" style="border-top: 5px solid #3A1713;">
+            <div class="act-h">Voice Testing w/ Benchforce</div>
+            <ul class="bul act-bul">
+              <li>Benchforce is the main tool for testing the Agentforce voice audio path</li>
+              <li>It has been used at <b>CV</b>, <b>William Sonoma</b>, <b>Adecco</b>, <b>Blink</b> and <b>SPEN</b></li>
+              <li>It covers the full TTS → STT → agent path</li>
+              <li>It measures barge-in, dead air, latency, STT drift etc</li>
+              <li>Synthetic personas can set accent, noise level, connection quality and speech rate. It supports 13 languages</li>        
+              <li>It runs on Sandbox/UAT only, not production</li>
+              <li>Field experience: <b>@Sajid Nadeem</b></li>
+            </ul>
+          </div>
+          <div class="card act-card" style="border-top: 5px solid #B46333;">
+            <div class="act-h">Custom Eval Frameworks</div>
+            <ul class="bul act-bul">
+              <li>Testing Center is utterance-level. It's good for topic and action routing &amp; for expected-output checks</li>
+              <li>It is weaker at judging open-ended response quality, tone, and multi-turn behavior</li>
+              <li><b>Promptfoo:</b> A YAML-driven runner for assertions, LLM-as-judge rubrics, and red-teaming (jailbreaks, prompt injection, PII)</li>
+              <li><b>DeepEval:</b> A pytest-style Python framework. It has metrics for Eval, hallucination, faithfulness, answer relevancy, tool correctness</li>
+              <li><b>TruLens or Arize Phoenix:</b> These are tracing plus evals.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pagenum">17</div>
+  </section>
+
+  <!-- =================== SLIDE 18 — FOUR-QUESTION KNOWLEDGE CHECK (MCQ) =================== -->
   <section class="slide ref-adlc mcq-slide">
     <div class="refcard2">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1359,10 +1394,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         <button class="mcq-btn" id="q1reveal" type="button" style="margin-left:auto">Reveal answer</button>
       </div>
     </div>
-    <div class="pagenum">17</div>
+    <div class="pagenum">18</div>
   </section>
 
-  <!-- =================== SLIDE 18 — SECTION: DEPLOYMENT =================== -->
+  <!-- =================== SLIDE 19 — SECTION: DEPLOYMENT =================== -->
   <section class="slide section">
     <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
     <div class="wrap" style="top:188px">
@@ -1370,10 +1405,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <h1>Agentforce <span class="deploy">Deployment</span></h1>
       <div class="lede">Deployment starts with metadata. <span style="color:#F2A64A;">Ship metadata, not surprises</span></div>
     </div>
-    <div class="pagenum">18</div>
+    <div class="pagenum">19</div>
   </section>
 
-  <!-- =================== SLIDE 19 — AN AGENT IS A BUNDLE OF METADATA =================== -->
+  <!-- =================== SLIDE 20 — AN AGENT IS A BUNDLE OF METADATA =================== -->
   <section class="slide ref-adlc bundle-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1421,10 +1456,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">19</div>
+    <div class="pagenum">20</div>
   </section>
 
-  <!-- =================== SLIDE 20 — WHERE YOUR METADATA LIVES =================== -->
+  <!-- =================== SLIDE 21 — WHERE YOUR METADATA LIVES =================== -->
   <section class="slide ref-adlc metaloc-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1454,10 +1489,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">20</div>
+    <div class="pagenum">21</div>
   </section>
 
-  <!-- =================== SLIDE 21 — PACKAGE.XML (interactive builder) =================== -->
+  <!-- =================== SLIDE 22 — PACKAGE.XML (interactive builder) =================== -->
   <section class="slide ref-adlc pxb-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1482,10 +1517,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">21</div>
+    <div class="pagenum">22</div>
   </section>
 
-  <!-- =================== SLIDE 22 — CLI: RETRIEVE, VALIDATE, DEPLOY (interactive) =================== -->
+  <!-- =================== SLIDE 23 — CLI: RETRIEVE, VALIDATE, DEPLOY (interactive) =================== -->
   <section class="slide ref-adlc fd-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1512,10 +1547,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">22</div>
+    <div class="pagenum">23</div>
   </section>
 
-  <!-- =================== SLIDE 23 — SUBSECTION: DEPLOYMENT TOOLING =================== -->
+  <!-- =================== SLIDE 24 — SUBSECTION: DEPLOYMENT TOOLING =================== -->
   <section class="slide section">
     <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
     <div class="wrap" style="top:188px">
@@ -1523,10 +1558,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
       <h1>Deployment <span class="deploy">Tooling</span></h1>
       <div class="lede">We rarely pick the tool — the customer usually has one. <br/>Be fluent enough to plug the agent into whatever exists, and never skip the Data 360 path.</div>
     </div>
-    <div class="pagenum">23</div>
+    <div class="pagenum">24</div>
   </section>
 
-  <!-- =================== SLIDE 24 — DEPLOYMENT OPTIONS (tabs) =================== -->
+  <!-- =================== SLIDE 25 — DEPLOYMENT OPTIONS (tabs) =================== -->
   <section class="slide ref-adlc dopt-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1543,10 +1578,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         <div class="dopt-panel" id="doptPanel" aria-live="polite"></div>
       </div>
     </div>
-    <div class="pagenum">24</div>
+    <div class="pagenum">25</div>
   </section>
 
-  <!-- =================== SLIDE 25 — ENTERPRISE CI/CD PATHWAY =================== -->
+  <!-- =================== SLIDE 26 — ENTERPRISE CI/CD PATHWAY =================== -->
   <section class="slide ref-adlc cicd-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1558,10 +1593,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">25</div>
+    <div class="pagenum">26</div>
   </section>
 
-  <!-- =================== SLIDE 26 — RELEASE RUN SHEET =================== -->   
+  <!-- =================== SLIDE 27 — RELEASE RUN SHEET =================== -->   
   <section class="slide ref-adlc rsheet-slide trust-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1621,10 +1656,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>
       </div>
     </div>
-    <div class="pagenum">26</div>
+    <div class="pagenum">27</div>
   </section>
 
-  <!-- =================== SLIDE 27 — DATA 360 / DATA KITS COVERAGE =================== -->
+  <!-- =================== SLIDE 28 — DATA 360 / DATA KITS COVERAGE =================== -->
   <section class="slide ref-adlc d360-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1667,10 +1702,10 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         </div>        
       </div>
     </div>
-    <div class="pagenum">27</div>
+    <div class="pagenum">28</div>
   </section>
 
-  <!-- =================== SLIDE 28 — DEPLOYMENT KNOWLEDGE CHECK (MCQ) =================== -->
+  <!-- =================== SLIDE 29 — DEPLOYMENT KNOWLEDGE CHECK (MCQ) =================== -->
   <section class="slide ref-adlc mcq-slide">
     <div class="refcard3">
       <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
@@ -1684,18 +1719,18 @@ html[data-theme="dark"] .takeaway{background:#1C2248; border:1px solid var(--lin
         <button class="mcq-btn" id="q2reveal" type="button" style="margin-left:auto">Reveal answer</button>
       </div>
     </div>
-    <div class="pagenum">28</div>
+    <div class="pagenum">29</div>
   </section>
 
-  <!-- =================== SLIDE 29 — THANK YOU =================== -->
+  <!-- =================== SLIDE 30 — THANK YOU =================== -->
   <section class="slide section thanks">
     <div class="brand"><img src="images/Salesforce.png" alt="Salesforce"></div>
     <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span>
     <div class="thx">
       <h1>Thank&nbsp;you</h1>
-      <div class="thx-sub">Prove it, then ship it.</div>
+      <div class="thx-sub"><span class="t">Prove it,</span><span class="d"> then ship it.</span></div>
     </div>
-    <div class="pagenum">29</div>
+    <div class="pagenum">30</div>
   </section>
 
   </div><!-- /stage -->
@@ -1827,7 +1862,7 @@ document.addEventListener('keydown', e=>{
 
 /* click navigation (left third = prev, rest = next); ignore clicks on interactive cards */
 stage.addEventListener('click', e=>{
-  if(e.target.closest('.q, .s-chat, .s-trace, .layers, .apex-row, .apex-ctrl, .ex-demo, .pw-res, .mcq, .mcq-ctrl, .ml-chain, .pxb, .fd-grid, .dopt-tabs, .rs-doc-btn, .rs-modal')) return;   // interactive widgets handle their own clicks
+  if(e.target.closest('.q, .s-chat, .s-trace, .apex-row, .apex-ctrl, .ex-demo, .pw-res, .mcq, .mcq-ctrl, .ml-chain, .pxb, .fd-grid, .dopt-tabs, .rs-doc-btn, .rs-modal')) return;   // interactive widgets handle their own clicks
   if(document.querySelector('.rs-modal.open')) return;   // don't navigate while the inline modal is open
   const x = e.clientX / window.innerWidth;
   go(x < 0.28 ? -1 : 1);
@@ -1862,25 +1897,6 @@ document.querySelectorAll('.adlc .node').forEach(n=>{
   n.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); showPhase(n.dataset.k); } });
 });
 showPhase('test');
-
-/* Slide 12: Six layers of agent testing (ported from onboarding reference) */
-const LAYERS = {
-  unit:{t:"Unit testing",w:"Each action works on its own: Apex, flows, prompt templates, integrations.",tool:"Apex tests, flow tests, Prompt Builder preview",when:"Every commit; required for production deploys anyway."},
-  func:{t:"Functional testing",w:"Given a real request, the agent routes to the right subagent and calls the right action.",tool:"Agent Builder preview (simulation and live), sf agent preview",when:"Continuously while building."},
-  batch:{t:"Batch testing",w:"Hundreds of utterances checked for subagent, action and outcome, with quality scorers.",tool:"Agentforce Testing Center, CSV or YAML specs, sf agent test",when:"Before every version commit; nightly."},
-  conv:{t:"Conversation testing",w:"Multi-turn dialogues hold context, handle clarifications and recover from mistakes.",tool:"Testing Center conversation tests with personas, Python harness on the Agent API",when:"Before release and nightly."},
-  ui:{t:"UI and channel testing",w:"What customers see: chat widget, handoff, rich content, LWC panels.",tool:"Playwright (also Selenium or Provar if the customer already uses them)",when:"Before release and after channel changes."},
-  ci:{t:"Automated and continuous testing",w:"Quality holds over time, including when the model, data or knowledge changes without a commit.",tool:"GitHub Actions, Jenkins, Azure DevOps, Bitbucket Pipelines, DevOps Testing Center, observability",when:"On every PR, on a schedule and in production."}
-};
-function showLayer(k){
-  document.querySelectorAll('.layers [data-l]').forEach(b=>b.setAttribute('aria-selected', b.dataset.l===k));
-  const l = LAYERS[k]; const el = document.getElementById('layerPanel');
-  if(l && el) el.innerHTML = `<h3>${l.t}</h3><p><b>What it proves:</b> ${l.w}</p><p><b>Tools:</b> ${l.tool}</p><p><b>When:</b> ${l.when}</p>`;
-}
-document.querySelectorAll('.layers [data-l]').forEach(b=>{
-  b.addEventListener('click', e=>{ e.stopPropagation(); showLayer(b.dataset.l); });
-});
-if(document.getElementById('layerPanel')) showLayer('unit');
 
 /* Slide 12: Agents aren't Apex (ported from Interactive Deck) */
 (function(){
