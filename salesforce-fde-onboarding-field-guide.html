@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
 <title>FDE Employee Onboarding FDE Field Guide | (© Tuan Abdeen)</title>
 <style>
 :root{--bg:#f4f6fb;--surface:#fff;--surface2:#eef1f8;--text:#172033;--muted:#65718a;--line:#dce2ee;--accent:#5b5ce2;--accent2:#00a6a6;--good:#16845b;--warn:#a96500;--shadow:0 14px 40px rgba(23,32,51,.09);--code:#111827;--codeText:#e5e7eb}
@@ -1043,13 +1045,13 @@ ls .claude/CLAUDE.md CLAUDE.md 2&gt;/dev/null</code></pre>
       </section>
 
       <div class="lab"><h3>Practical lab · First reviewed change</h3><ol><li>Generate a clean Salesforce DX project and connect to the training org.</li><li>Retrieve one small metadata component agreed with your buddy.</li><li>Ask Claude Code to explain the component and propose a safe improvement — plan only.</li><li>Implement one bounded change, add/update tests and inspect the diff.</li><li>Open a PR with the problem, approach, test evidence and known risks.</li></ol><p><b>Evidence:</b> project URL, PR URL, test output and a short explanation of what you learned.</p></div>
+      </div>
       <div class="feedback">
         <label class="feedback-label" for="fb-intermediate">Feedback</label>
         <textarea id="fb-intermediate" class="feedback-input" data-feedback="intermediate" placeholder="Capture notes, blockers, questions or feedback for this stage…"></textarea>
         <span class="feedback-note" data-feedback-note="intermediate">Autosaves to this browser.</span>
       </div>
       <div class="checkpoint"><span class="muted">Intermediate checkpoint:</span><button onclick="checkStage('intermediate')">Check stage completion</button></div>
-      </div>
     </section>
 
     <section class="section collapsible" id="advanced">
@@ -1410,13 +1412,13 @@ await expect(page).toHaveScreenshot()
       </section>
 
       <div class="lab"><h3>Capstone lab · A production-minded agentic feature</h3><ol><li>Choose a bounded customer scenario and define the user/business outcome.</li><li>Document current state, target journey, architecture and non-functional requirements.</li><li>Implement a thin vertical slice in a non-production environment.</li><li>Create deterministic tests and an agent evaluation set, including failure and safety cases.</li><li>Demonstrate observability, escalation and rollback behaviour.</li><li>Present a go/no-go recommendation with evidence, residual risks and next steps.</li></ol><p><b>Evidence:</b> architecture artefacts, PRs, automated test/evaluation results, threat model and operational runbook.</p></div>
+      </div>
       <div class="feedback">
         <label class="feedback-label" for="fb-advanced">Feedback</label>
         <textarea id="fb-advanced" class="feedback-input" data-feedback="advanced" placeholder="Capture notes, blockers, questions or feedback for this stage…"></textarea>
         <span class="feedback-note" data-feedback-note="advanced">Autosaves to this browser.</span>
       </div>
       <div class="checkpoint"><span class="muted">Advanced checkpoint:</span><button onclick="checkStage('advanced')">Check stage completion</button></div>
-      </div>
     </section>
 
     <section class="section" id="graduation">
@@ -1469,6 +1471,20 @@ await expect(page).toHaveScreenshot()
       <div class="kicker">Feedback</div>
       <h2>💡 Help Us Improve</h2>
       <div class="outcome"><strong>Your input is always welcome</strong> Have feedback, suggestions or spotted something that needs updating? Please reach out to <a href="https://salesforce.enterprise.slack.com/team/U01GF16DT2Q" target="_blank" style="color: var(--accent);">@Tuan Abdeen</a>.</div>
+      <div class="fq" id="fq">
+        <div class="fq-head"><div><div class="fq-title">🎯 Feedback Quest</div><div class="fq-sub">Three quick wins — help shape the next version of this guide.</div></div><div class="fq-count" id="fqCount">0 / 3</div></div>
+        <div class="fq-bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="fqBar"><i id="fqFill"></i></div>
+        <ol class="fq-steps">
+          <li class="fq-step" id="fqS1"><span class="fq-ico">🧭</span><div><b>Explorer</b><span>Complete your first task in the guide</span></div><span class="fq-tick" aria-hidden="true">✓</span></li>
+          <li class="fq-step" id="fqS2"><span class="fq-ico">🏁</span><div><b>Level up</b><span>Finish a full stage (Beginner, Intermediate or Advanced)</span></div><span class="fq-tick" aria-hidden="true">✓</span></li>
+          <li class="fq-step" id="fqS3"><span class="fq-ico">💬</span><div><b>Voice</b><span>Share your overall feedback in the Google Form (about 2 minutes)</span></div><span class="fq-tick" aria-hidden="true">✓</span></li>
+        </ol>
+        <div class="fq-actions">
+          <a class="fq-cta" id="fqCta" href="https://docs.google.com/forms/d/e/1FAIpQLSel1akUIumzuLc8ghJna_XJKeWA1O4PPBW5cGyg07OITYTZaQ/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Open the feedback form ↗</a>
+          <span class="fq-hint" id="fqHint">Opens in a new tab. Completing this step unlocks your badge.</span>
+        </div>
+        <div class="fq-badge" id="fqBadge" aria-live="polite"><span class="fq-medal">🏅</span><div><b>Guide Shaper unlocked!</b><span>Thank you — your feedback makes the field guide better for the next builder.</span></div></div>
+      </div>
     </section>
   </main>
 </div>
@@ -1599,6 +1615,31 @@ await expect(page).toHaveScreenshot()
 .pw-tile.rate{border-color:#2347C6}.pw-tile.rate .rn{color:var(--purple)}
 .pw-video{width:100%;max-width:720px;border-radius:12px;display:block;background:#000}
 .fx-cap{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+/* Feedback Quest (gamified Google Form link) */
+.fq{margin:16px 0 4px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px 20px;box-shadow:var(--shadow)}
+.fq-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fq-title{font-size:18px;font-weight:900}.fq-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.fq-count{font-weight:900;font-variant-numeric:tabular-nums;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.fq-bar{height:10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin:14px 0}
+.fq-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .6s cubic-bezier(.2,1.2,.4,1)}
+.fq-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fq-step{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:10px 13px;background:var(--surface2);opacity:.75;transition:all .3s}
+.fq-step .fq-ico{font-size:22px;filter:grayscale(1);transition:filter .3s,transform .3s}
+.fq-step div{flex:1;min-width:0}.fq-step b{display:block;font-size:14px}.fq-step div span{font-size:12.5px;color:var(--muted)}
+.fq-tick{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:transparent;border:2px solid var(--line)}
+.fq-step.done{opacity:1;border-color:var(--good)}
+.fq-step.done .fq-ico{filter:none;transform:scale(1.15)}
+.fq-step.done .fq-tick{background:var(--good);border-color:var(--good);color:#fff}
+.fq-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.fq-cta{display:inline-block;text-decoration:none;color:#fff;font-weight:800;font-size:14px;padding:11px 20px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 35%,transparent);transition:transform .15s}
+.fq-cta:hover{transform:translateY(-2px) scale(1.02)}
+.fq-hint{font-size:12.5px;color:var(--muted)}
+.fq-badge{display:none;align-items:center;gap:14px;margin-top:14px;padding:13px 16px;border-radius:14px;border:1px solid #f5b301;background:color-mix(in srgb,#f5b301 14%,var(--surface))}
+.fq-badge.show{display:flex;animation:fqpop .6s cubic-bezier(.2,1.5,.4,1)}
+.fq-badge b{display:block}.fq-badge div span{font-size:13px;color:var(--muted)}
+.fq-medal{font-size:40px;line-height:1}
+@keyframes fqpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.fq-badge.show{animation:none}.fq-bar i,.fq-step,.fq-cta{transition:none}}
 </style>
 <div class="celebrate" id="celebration" role="dialog" aria-modal="true" aria-label="Stage completed">
   <div class="confetti" id="confetti"></div>
@@ -1647,7 +1688,20 @@ function stamp(on){return on?new Date().toISOString():false}
 function save(reason){if(learnerEmail){localStorage.setItem(uk("progress"),JSON.stringify(completed));localStorage.setItem(uk("celebrated"),JSON.stringify(celebrated));}if(typeof queueSync==="function")queueSync(reason);}
 function isDone(id){return !!completed[id]}
 function stageDone(s){return required[s].every(isDone)}
+/* Re-arm the Advanced celebration + review whenever Advanced stops being complete (new required
+   tasks added to the guide, or a required task un-ticked). When the learner completes it again
+   they are celebrated and asked for a review again. A previous review is kept in review.history. */
+function syncAdvancedEpoch(){
+ if(!learnerEmail||stageDone("advanced"))return;
+ if(!(celebrated.advanced||review.submitted||review.dismissed))return;
+ const prev=review.submitted?{rating:review.rating,comment:review.comment,ts:review.ts}:null;
+ review={history:(review.history||[]).concat(prev?[prev]:[])};
+ celebrated.advanced=false;
+ save();saveReview();
+}
 function renderProgress(){
+ syncAdvancedEpoch();
+ renderFeedbackQuest();
  const all=Object.values(tasks).flat(),done=all.filter(isDone).length,pct=Math.round(done/all.length*100);
  document.getElementById("progressText").textContent=`${done} of ${all.length} tasks complete · ${pct}%`;
  document.getElementById("progressFill").style.width=pct+"%";
@@ -2068,7 +2122,7 @@ async function pullRemote(){
   Object.entries(d.milestones||{}).forEach(([s,at])=>{if(at&&(!milestones[s]||at<milestones[s])){milestones[s]=at;changed=true}});
   const rfb=d.feedback||{};
   Object.keys(rfb).forEach(k=>{if(rfb[k]&&!feedback[k]){feedback[k]=rfb[k];fbChanged=true}}); // restore stage notes
-  if(!review.submitted&&(d.rating||d.overallFeedback)){if(d.rating)review.rating=+d.rating;if(d.overallFeedback)review.comment=d.overallFeedback;review.submitted=true;localStorage.setItem(uk("review"),JSON.stringify(review));} // restore overall review across devices
+  if(!review.submitted&&!review.history&&(d.rating||d.overallFeedback)){if(d.rating)review.rating=+d.rating;if(d.overallFeedback)review.comment=d.overallFeedback;review.submitted=true;localStorage.setItem(uk("review"),JSON.stringify(review));} // restore overall review across devices
   if(changed){
    Object.keys(stages).forEach(s=>{if(stageDone(s))celebrated[s]=true}); // don't replay old celebrations
    localStorage.setItem(uk("progress"),JSON.stringify(completed));
@@ -2400,6 +2454,24 @@ renderProgress();initIdentity();maybePromptReviewOnLoad();
   resetBtn.addEventListener("click",()=>{n=0;draw();});
   draw();
 })();
+/* Feedback Quest: gamified link to the overall-feedback Google Form */
+function fqKey(){return (typeof learnerEmail!=="undefined"&&learnerEmail)?uk("feedbackForm"):"fde-field-guide-feedbackForm";}
+function renderFeedbackQuest(celebrate){
+ const el=document.getElementById("fq");if(!el)return;
+ const all=Object.values(tasks).flat();
+ const s1=all.some(isDone),s2=Object.keys(stages).some(stageDone),s3=localStorage.getItem(fqKey())==="1";
+ [s1,s2,s3].forEach((on,i)=>document.getElementById("fqS"+(i+1)).classList.toggle("done",on));
+ const n=[s1,s2,s3].filter(Boolean).length;
+ document.getElementById("fqCount").textContent=n+" / 3";
+ document.getElementById("fqFill").style.width=Math.round(n/3*100)+"%";
+ document.getElementById("fqBar").setAttribute("aria-valuenow",String(n));
+ const badge=document.getElementById("fqBadge");
+ const was=badge.classList.contains("show");
+ badge.classList.toggle("show",n===3);
+ if(n===3&&!was&&celebrate)badge.scrollIntoView({behavior:"smooth",block:"nearest"});
+ document.getElementById("fqHint").textContent=s3?"Form opened — thank you! You can reopen it any time to add more.":"Opens in a new tab. Completing this step unlocks your badge.";
+}
+(function(){const c=document.getElementById("fqCta");if(c)c.addEventListener("click",()=>{localStorage.setItem(fqKey(),"1");renderFeedbackQuest(true);});})();
 </script>
 </body>
 </html>
