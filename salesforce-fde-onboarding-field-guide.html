@@ -1083,9 +1083,9 @@ ls .claude/CLAUDE.md CLAUDE.md 2&gt;/dev/null</code></pre>
         <div class="phase"><b>Discover</b>engagement-intake · GUS / Slack / Drive MCP</div>
         <div class="phase"><b>Design</b>designing-agentforce · agent-script-docs</div>
         <div class="phase"><b>Build</b>adlc-discover · adlc-scaffold · sf-apex / sf-flow</div>
-        <div class="phase"><b>Test</b>sf agent preview · sf agent test · agent-test-suite</div>
+        <div class="phase"><b>Test</b>sf agent preview · sf agent test · agentforce-adlc:agentforce-test</div>
         <div class="phase"><b>Deploy</b>auditing-agentforce · adlc-deploy</div>
-        <div class="phase"><b>Operate</b>agentforce-debug · sf-ai-stdm-trace</div>
+        <div class="phase"><b>Operate</b>agentforce-harness:harness-debug · agentforce-investigator:fullstack · agentforce-adlc:agentforce-observe</div>
       </div>
 
       <section class="sec v2sec" id="sec-intake">
@@ -1263,7 +1263,7 @@ sf agent publish authoring-bundle --api-name MyAgent -o client-dev --json</code>
             <div class="body">
               <p class="clabel">Tests as code</p><pre><button class="copy">Copy</button><code>sf agent generate test-spec                       # interactive → specs/my-agent-tests.yaml
 sf agent test create --spec specs/my-agent-tests.yaml -o client-dev
-sf agent test run --api-name My_Agent_Tests --wait 15 --result-format json -o client-dev</code></pre><p class="clabel">Or the YAML-driven regression runner</p><pre><button class="copy">Copy</button><code>/agent-test-suite MyAgent --suite happy_path   # --ci exits 1 on failure</code></pre><div class="skillcard">
+sf agent test run --api-name My_Agent_Tests --wait 15 --result-format json -o client-dev</code></pre><p class="clabel">Or the YAML-driven regression runner</p><pre><button class="copy">Copy</button><code>/agentforce-adlc:agentforce-test MyAgent --suite happy_path   # --ci exits 1 on failure</code></pre><div class="skillcard">
                 <div class="sc-row"><span class="sc-k">When to use</span><span>After every behaviour change, and always before a PR.</span></div>
                 <div class="sc-row"><span class="sc-k">Prerequisites</span><span>Agent published in the sandbox</span></div>
                 <div class="sc-k sc-kh">Reading the result</div>
@@ -1281,9 +1281,9 @@ sf agent test run --api-name My_Agent_Tests --wait 15 --result-format json -o cl
         <div class="items">
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="i2-debug" onclick="event.stopPropagation()" aria-label="Mark done: Debug a failing utterance end to end"><span class="t">Debug a failing utterance end to end <b class="required">Required</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p class="clabel">Run the protocol, then pull the trace</p><pre><button class="copy">Copy</button><code>/agentforce-debug                   # guided intake: session, org, agent, symptom
-/stdm-query last 5 --agent MyAgent  # find the session
-/stdm-query &lt;sessionId&gt;       # turn-by-turn: subagent, actions, inputs, grounding</code></pre><div class="skillcard">
+              <p class="clabel">Run the protocol, then pull the trace</p><pre><button class="copy">Copy</button><code>/agentforce-investigator:fullstack                  # guided intake: session, org, agent, symptom
+/agentforce-harness:harness-debug                   # guided intake: session, org, agent, symptom                 
+/agentforce-adlc:agentforce-observe</code></pre><div class="skillcard">
                 <div class="sc-row"><span class="sc-k">When to use</span><span>Any wrong answer, misroute, action error or timeout reported by you or the client.</span></div>
                 <div class="sc-row"><span class="sc-k">Prerequisites</span><span>Session ID or time window, org access, Data Cloud / STDM enabled in the org</span></div>
                 <div class="sc-k sc-kh">Reading the result</div>
@@ -1301,8 +1301,8 @@ sf agent test run --api-name My_Agent_Tests --wait 15 --result-format json -o cl
         <div class="items">
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="i2-map" onclick="event.stopPropagation()" aria-label="Mark done: Read the map and try three skills you haven&#x27;t used yet"><span class="t">Read the map and try three skills you haven't used yet <b class="required">Required</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>                      
             <div class="body">
-              <div class="note warn"><b>Where to get each skill: </b>everything installed with <code>/plugin install …@fde-skills</code> or from the ADLC / Harness marketplaces is published. These team skills are <b>not published yet</b> and are shared on request until they land in fde-skills: <code>agentforce-engagement-intake</code>, <code>agentforce-debug</code>, <code>agentforce-optimization</code>, <code>agentforce-interoperability</code>, <code>agentforce-docs-curator</code>, <code>/stdm-query</code> (sf-ai-stdm-trace), <code>/agent-splunk</code>, <code>/agent-watch</code>, <code>/agent-replay</code>, <code>/sf-flex-estimator</code>, <code>salesforce-video-studio</code>, <code>panorama360</code> and <code>sf-tldraw-canvas</code>. Ask Borja Lavesiera for access. <i>[v2 REVIEW: replace this note with install commands as each one is published.]</i></div>
-              <table class="dmap"><thead><tr><th>I need to…</th><th>Use</th><th>Stage</th></tr></thead><tbody><tr><td>Start a new client engagement</td><td><code>agentforce-engagement-intake</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Find a GUS item, Slack decision or Drive doc</td><td><code>GUS / Slack / Google MCPs</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Check Agent Script syntax</td><td><code>agent-script-docs (never training data)</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Check which flows / apex an .agent needs</td><td><code>adlc-discover → adlc-scaffold</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Test one action in isolation</td><td><code>adlc-run</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Deploy, publish or activate an agent</td><td><code>adlc-deploy</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Design subagents and boundaries</td><td><code>designing-agentforce</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Review an agent or Flow before a PR</td><td><code>auditing-agentforce · salesforce-flow-auditor</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Write and run agent tests</td><td><code>sf agent test · agent-test-suite</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Debug &quot;the agent did something weird&quot;</td><td><code>agentforce-debug → sf-ai-stdm-trace</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Run the FDE QA standard plus CI evidence</td><td><code>agentforce-harness</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Correlate a session with Splunk logs or gacks</td><td><code>agent-splunk · Columbo</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Produce a client-ready session report</td><td><code>agent-replay --sanitize</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Investigate production sessions at scale</td><td><code>agentforce-investigator · sf-ai-agentforce-observability</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Test the WhatsApp / Messaging channel</td><td><code>WhatsApp channel-test skill</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Test voice</td><td><code>Benchforce</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Generate escalation tests</td><td><code>agentforce-escalation-test-generator</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Reduce latency, misroutes or cost</td><td><code>agentforce-optimization · optimizing-agentforce-cost</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Design multi-agent (SOMA / MOMA / A2A / MCP)</td><td><code>agentforce-interoperability</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Audit an MCP server before client use</td><td><code>mcp-security-audit</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Make a demo video of the feature</td><td><code>salesforce-video-studio</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Parallelise research, design or debugging</td><td><code>Zana Squads</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Keep knowledge current every week</td><td><code>Zana scheduled agents</code></td><td><span class="lvl adv">Advanced</span></td></tr></tbody></table>
+              <div class="note warn"><b>Where to get each skill: </b>everything installed with <code>/plugin install …@fde-skills</code> or from the ADLC / Harness marketplaces is published. These team skills are <b>not published yet</b> and are shared on request until they land in fde-skills: <code>agentforce-engagement-intake</code>, <code>agentforce-investigator:fullstack</code>, <code>agent-improvement-orchestrator</code>, <code>designing-agentforce:agent-architecture</code>, <code>/stdm-session-trace</code>, <code>/agentforce-investigator:splunk</code>, <code>/validating-agentforce:agent-preview</code>, <code>/sf-flex-estimator</code>. Ask Borja Lavesiera for access. <i>[v2 REVIEW: replace this note with install commands as each one is published.]</i></div>
+              <table class="dmap"><thead><tr><th>I need to…</th><th>Use</th><th>Stage</th></tr></thead><tbody><tr><td>Start a new client engagement</td><td><code>agentforce-engagement-intake</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Find a GUS item, Slack decision or Drive doc</td><td><code>GUS / Slack / Google MCPs</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Check Agent Script syntax</td><td><code>agent-script-docs (never training data)</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Check which flows / apex an .agent needs</td><td><code>adlc-discover → adlc-scaffold</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Test one action in isolation</td><td><code>adlc-run</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Deploy, publish or activate an agent</td><td><code>adlc-deploy</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Design subagents and boundaries</td><td><code>designing-agentforce</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Review an agent or Flow before a PR</td><td><code>auditing-agentforce · salesforce-flow-auditor</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Write and run agent tests</td><td><code>sf agent test · agentforce-adlc:agentforce-test</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Debug &quot;the agent did something weird&quot;</td><td><code>agentforce-investigator:fullstack → agentforce-harness:harness-debug → agentforce-adlc:agentforce-observe</code></td><td><span class="lvl int">Intermediate</span></td></tr><tr><td>Run the FDE QA standard plus CI evidence</td><td><code>agentforce-harness</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Correlate a session with Splunk logs</td><td><code>agentforce-investigator:splunk</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Investigate production sessions at scale</td><td><code>agentforce-investigator · sf-ai-agentforce-observability</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Test the WhatsApp / Messaging channel</td><td><code>WhatsApp channel-test skill</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Test voice</td><td><code>Benchforce</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Generate escalation tests</td><td><code>agentforce-escalation-test-generator</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Reduce latency, misroutes or cost</td><td><code>agent-improvement-orchestrator · optimizing-agentforce-cost</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Design multi-agent (SOMA / MOMA / A2A / MCP)</td><td><code>designing-agentforce:agent-architecture</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Audit an MCP server before client use</td><td><code>mcp-security-audit</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Parallelise research, design or debugging</td><td><code>Zana Squads</code></td><td><span class="lvl adv">Advanced</span></td></tr><tr><td>Keep knowledge current every week</td><td><code>Zana scheduled agents</code></td><td><span class="lvl adv">Advanced</span></td></tr></tbody></table>
               <div class="note tip"><b>Tip: </b>You rarely need to type the skill name or a command. Describe the need in natural language (<i>"check which targets of this agent exist in the org"</i>) in Claude Code, Zana or VS Code with Claude, and Claude picks the skill and runs the commands for you. Typing <code>/skill-name</code> only forces a specific one.</div>
             </div>
           </details>
@@ -1702,8 +1702,15 @@ await expect(page).toHaveScreenshot()
         <div class="items">
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="a2-obs-stdm" onclick="event.stopPropagation()" aria-label="Mark done: Trace sessions with STDM"><span class="t">Trace sessions with STDM <b class="required">Required</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p class="clabel">Single session → pattern across sessions</p><pre><button class="copy">Copy</button><code>/stdm-query last 10 --agent MyAgent --channel Messaging
-/stdm-query &lt;sessionId&gt;</code></pre><div class="note"><b>Access: </b><code>/stdm-query</code>, <code>/agent-splunk</code>, <code>/agent-watch</code> and <code>/agent-replay</code> are not published yet. See "Where to get each skill" in Intermediate step 12.</div>
+              <p class="clabel">Install the skill</p>
+              <ol>
+                <li><a href="skills/SKILL.md" download="SKILL.md" target="_blank"><b>Download SKILL.md</b></a> (the <code>stdm-session-trace</code> skill file).</li>
+                <li>Put the file in <code>~/.claude/skills/stdm-session-trace/</code>, so the final path is <code>~/.claude/skills/stdm-session-trace/SKILL.md</code>. Create the folder first if it doesn't exist.</li>
+                <li>Restart Claude Code so it picks up the new skill, then type <code>/stdm-session-trace</code> to confirm it appears.</li>
+              </ol>              
+              <div class="note warn"><b>Before you run it: </b>the skill defaults to a specific org ID and agent. Replace these with <code>YOUR-ORG</code> and <code>YOUR-AGENT</code> for your engagement, and make sure the org is authenticated with <code>sf org login web --alias YOUR-ORG</code> and has Data Cloud and STDM enabled.</div>
+              <p class="clabel">Single session → pattern across sessions</p><pre><button class="copy">Copy</button><code>/stdm-session-trace last 10 --agent MyAgent --channel Messaging
+/stdm-session-trace &lt;sessionId&gt;</code></pre>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="a2-obs-trace" onclick="event.stopPropagation()" aria-label="Mark done: Trace with investigate at scale"><span class="t">Trace with investigate at scale <b class="required">Required</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
@@ -1714,10 +1721,8 @@ await expect(page).toHaveScreenshot()
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="a2-obs-splunk" onclick="event.stopPropagation()" aria-label="Mark done: Correlate with Splunk and Gacks; check GUS for known bugs"><span class="t">Correlate with Splunk and Gacks; check GUS for known bugs <b class="required">Required</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p class="clabel">Correlate</p><pre><button class="copy">Copy</button><code>/agent-splunk session &lt;sessionId&gt;     # all core logs for the session
-/agent-splunk errors MyAgent -24h
-# Gacks (Columbo MCP): &quot;fetch gack details for &lt;gackId&gt; and its Kodama analysis&quot;
-# GUS MCP: &quot;search GUS for open bugs mentioning &lt;error text&gt;&quot;</code></pre><div class="skillcard">
+              <p class="clabel">Correlate</p><pre><button class="copy">Copy</button><code>/agentforce-investigator:splunk session &lt;sessionId&gt;     # all core logs for the session
+/agentforce-investigator:splunk errors MyAgent -24h</code></pre><div class="skillcard">
               <div class="sc-row"><span class="sc-k">When to use</span><span>An error in the trace that STDM can't explain: platform exception, timeout or Apex failure.</span></div>
               <div class="sc-row"><span class="sc-k">Prerequisites</span><span>Splunk access (via AI Expert Suite / Columbo auth), session ID or request ID</span></div>
               <div class="sc-k sc-kh">Reading the result</div>
@@ -1729,10 +1734,9 @@ await expect(page).toHaveScreenshot()
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="a2-obs-replay" onclick="event.stopPropagation()" aria-label="Mark done: Produce a sanitised, client-ready session replay"><span class="t">Produce a sanitised, client-ready session replay <b class="required">Required</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p class="clabel">Replay</p><pre><button class="copy">Copy</button><code>/agent-watch MyAgent --save-trace     # capture a preview session turn by turn
-/agent-replay &lt;sessionId&gt; --sanitize  # visual HTML report, PII removed</code></pre><div class="skillcard">
+              <p class="clabel">Replay</p><pre><button class="copy">Copy</button><code>/validating-agentforce:agent-preview MyAgent --save-trace     # capture a preview session turn by turn</code></pre><div class="skillcard">
                 <div class="sc-row"><span class="sc-k">When to use</span><span>Explaining an incident or a demo to the client, or to a steering committee.</span></div>
-                <div class="sc-row"><span class="sc-k">Prerequisites</span><span>Trace available (STDM or agent-watch capture)</span></div>
+                <div class="sc-row"><span class="sc-k">Prerequisites</span><span>Trace available (STDM or validating-agentforce:agent-preview capture)</span></div>
                 <div class="sc-k sc-kh">Reading the result</div>
                 <div class="rr"><div class="rr-good"><b>✅ Good</b>Shareable HTML with the routing and actions per turn, and no PII.</div><div class="rr-warn"><b>⚠️ Warning</b>Check the sanitiser output by eye before sharing.</div><div class="rr-stop"><b>⛔ Stop</b>Any customer identifier left in the report. Do not send it.</div></div>
                 <div class="sc-row"><span class="sc-k">Don't use it for</span><span>Raw debugging (use the trace directly).</span></div>
@@ -1772,7 +1776,7 @@ await expect(page).toHaveScreenshot()
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="a2-test-voice" onclick="event.stopPropagation()" aria-label="Mark done: Know when to use Benchforce (voice) and ACT (multi-turn personas)"><span class="t">Know when to use Benchforce (voice) and ACT (multi-turn personas) <b class="recommended">Recommended</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <ul class="pts"><li><b>Benchforce</b>: the full TTS → STT → agent voice path. Measures barge-in, dead air, latency and STT drift. Sandbox/UAT only. SME: Sajid Nadeem.</li><li><b>ACT, Agentforce Conversational Testing</b>: persona × scenario playlists, with record changes rolled back. FDE-only tool. SME: Giuseppe Cardace.</li><li><b>Agentforce Voice debugging</b>: <code>/agentforce-debug</code> has a voice path for endpointing, SIP hang-ups and dead air.</li></ul>
+              <ul class="pts"><li><b>Benchforce</b>: the full TTS → STT → agent voice path. Measures barge-in, dead air, latency and STT drift. Sandbox/UAT only. SME: Sajid Nadeem.</li><li><b>ACT, Agentforce Conversational Testing</b>: persona × scenario playlists, with record changes rolled back. FDE-only tool. SME: Giuseppe Cardace.</li><li><b>Agentforce Voice debugging</b>: <code>/agentforce-investigator:fullstack</code> has a voice path for endpointing, SIP hang-ups and dead air.</li></ul>
             </div>
           </details>
         </div>
@@ -1786,10 +1790,10 @@ await expect(page).toHaveScreenshot()
               <p class="clabel">Install: Open Claude Code</p><pre><button class="copy">Copy</button><code>/plugin marketplace update fde-skills
 /plugin install optimizing-agentforce-cost@fde-skills
 /plugin install improving-agentforce@fde-skills</code></pre>
-              <p class="clabel">In Claude Code</p><pre><button class="copy">Copy</button><code>/agentforce-optimization     # playbooks: fewer/shorter LLM calls, deterministic gates,
-                             # routing via descriptions &amp; boundaries, evolve loop
-/optimizing-agentforce-cost  # Flex Credit / consumption drivers
-/improving-agentforce        # targeted improvements from test &amp; trace evidence</code></pre><div class="skillcard">
+              <p class="clabel">In Claude Code</p><pre><button class="copy">Copy</button><code>/agent-improvement-orchestrator   # playbooks: fewer/shorter LLM calls, deterministic gates,
+                                  # routing via descriptions &amp; boundaries, evolve loop
+/optimizing-agentforce-cost       # Flex Credit / consumption drivers
+/improving-agentforce             # targeted improvements from test &amp; trace evidence</code></pre><div class="skillcard">
                 <div class="sc-row"><span class="sc-k">When to use</span><span>After functional tests are green and you have a baseline: P50/P95 latency, routing accuracy, cost per session.</span></div>
                 <div class="sc-row"><span class="sc-k">Prerequisites</span><span>Baseline metrics, versioned validation set (harness or Testing Center)</span></div>
                 <div class="sc-k sc-kh">Reading the result</div>
@@ -1846,23 +1850,15 @@ zcc plugin ls</code></pre>
       <section class="sec v2sec" id="adv2-electives">
         <div class="sec-h"><span class="n">★</span><div><h3>Electives — pick at least two <b class="newb">New</b></h3><p class="sub">Specialise where your engagements need it</p></div></div>
         <p class="sec-intro">Electives are not counted for stage completion, but at least two should appear in your capstone evidence.</p>
-        <div class="items">
-          <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-video" onclick="event.stopPropagation()" aria-label="Mark done: Demo &amp;amp; storytelling automation"><span class="t">Demo &amp; storytelling automation <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
-            <div class="body">
-              <p class="clabel">In Claude Code</p><pre><button class="copy">Copy</button><code>/salesforce-video-studio   # scripted product / how-to / tell-show-tell video from your org,
-                           # 2026 brand, optional voiceover, MP4 via Remotion
-/panorama360               # interactive 3D world of the client&#x27;s operation with use-case hotspots
-/sf-tldraw-canvas          # editable architecture / data-model diagrams</code></pre><p>Every capstone should end with a ≤3 min demo video of the feature. These skills do most of the work.</p>
-            </div>
-          </details>
+        <div class="items">          
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-interop" onclick="event.stopPropagation()" aria-label="Mark done: Multi-agent &amp;amp; interoperability"><span class="t">Multi-agent &amp; interoperability <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p><code><b>/agentforce-interoperability</b></code> covers SOMA, MOMA, A2A and MCP: what is GA vs pilot, supervisor vs handoff modes, connected subagents and their limits. Use it before you promise a multi-agent architecture to a client.</p>
+              <p><code><b>/designing-agentforce:agent-architecture</b></code> covers SOMA, MOMA, A2A and MCP: what is GA vs pilot, supervisor vs handoff modes, connected subagents and their limits. Use it before you promise a multi-agent architecture to a client.</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-voice" onclick="event.stopPropagation()" aria-label="Mark done: Agentforce Voice"><span class="t">Agentforce Voice <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Benchforce benchmarks, voice-specific instructions, endpointing and SIP behaviour, and the voice path of <code><b>/agentforce-debug</b></code>.</p>
+              <p>Benchforce benchmarks, voice-specific instructions, endpointing and SIP behaviour, and the voice path of <code><b>/agentforce-investigator:fullstack</b></code>.</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-mcpsec" onclick="event.stopPropagation()" aria-label="Mark done: Security of the toolchain"><span class="t">Security of the toolchain <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
@@ -1871,12 +1867,7 @@ zcc plugin ls</code></pre>
 /plugin install mcp-security-audit@fde-skills</code></pre>
               <p><code><b>/mcp-security-audit</b></code> before you connect any new MCP server to client work. Add the result to your threat model (section 4).</p>
             </div>
-          </details>
-          <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-fresh" onclick="event.stopPropagation()" aria-label="Mark done: Knowledge freshness"><span class="t">Knowledge freshness <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
-            <div class="body">
-              <p><code><b>/agentforce-docs-curator</b></code> proposes updates to docs and skills from release notes, the sf-skills repo and Slack. Run it weekly as a Zana schedule (force multiplier E).</p>
-            </div>
-          </details>
+          </details>         
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-runtimes" onclick="event.stopPropagation()" aria-label="Mark done: Multi-runtime"><span class="t">Multi-runtime <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
               <p>Run the same task in Claude Code, Codex or opencode from Zana to compare outcomes and cost. <code><b>claude-unleashed</b></code> handles long autonomous runs and workflows.</p>
