@@ -245,8 +245,37 @@ body.gated{overflow:hidden}
       <div class="sec-fold-body" id="start-body">
         <p>This is a guided onboarding path, not just a list of software to install. Work through the stages in order, complete the practical labs, and use the checklists to make your progress visible to your FDE lead or onboarding buddy.</p>
         <div class="grid2">
-          <div class="mini"><strong>Progress tracking</strong><p>Your task completion and learning progress are automatically saved, allowing you to pick up right where you left off. <b>Important:</b> Use Google Chrome to access the guide and retain your progress. Avoid using Incognito mode, Guest mode, or Safari, as your progress may not be saved consistently.</p></div>
-          <div class="mini callout warn"><strong>North-star outcome</strong><p>By the end of onboarding, you can enter a customer environment, understand a business problem, shape a sound Salesforce solution, engineer and validate it, and explain what is needed to take it safely toward production.</p>
+          <div class="mini"><strong>Progress tracking</strong><p>Your task completion and learning progress are automatically saved, allowing you to pick up right where you left off. <b>Important:</b> Use Google Chrome to access the guide and retain your progress. Avoid using Incognito mode, Guest mode, or Safari, as your progress may not be saved consistently.</p>
+          <svg class="ns-art pt-art" viewBox="0 0 640 170" role="img" aria-labelledby="ptT ptD" xmlns="http://www.w3.org/2000/svg">
+            <title id="ptT">Progress tracking illustration</title>
+            <desc id="ptD">A saved trail through three stage milestones, Beginner and Intermediate checked, Advanced ahead, with a pin marking where you left off.</desc>
+            <defs>
+            <linearGradient id="ptSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2250"/><stop offset="1" stop-color="#3b3f9a"/></linearGradient>
+            <linearGradient id="ptHill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16845b"/><stop offset="1" stop-color="#00a6a6"/></linearGradient>
+            <radialGradient id="ptGlow"><stop offset="0" stop-color="#fff4b8" stop-opacity=".9"/><stop offset="1" stop-color="#fff4b8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="640" height="170" rx="14" fill="url(#ptSky)"/>
+            <g fill="#fff" opacity=".7"><circle cx="50" cy="24" r="1.4"/><circle cx="130" cy="52" r="1"/><circle cx="220" cy="20" r="1.2"/><circle cx="330" cy="40" r="1"/><circle cx="420" cy="18" r="1.3"/><circle cx="590" cy="30" r="1.2"/><circle cx="610" cy="76" r="1"/></g>
+            <path d="M0 150 C90 128 170 150 260 136 C350 122 430 146 520 130 C575 121 610 126 640 120 L640 170 L0 170 Z" fill="url(#ptHill)" opacity=".95"/>
+            <!-- trail: solid = done, dotted = ahead -->
+            <path d="M40 140 C100 132 130 112 180 104 C230 96 262 98 300 90" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M300 90 C350 82 380 62 430 56 C480 50 520 46 560 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9" opacity=".9"/>
+            <!-- milestones -->
+            <g>
+            <circle cx="40" cy="140" r="13" fill="#2fd5b0"/><path d="M33 140 l5 5 l9 -10" fill="none" stroke="#0b1b3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="180" cy="104" r="13" fill="#2fd5b0"/><path d="M173 104 l5 5 l9 -10" fill="none" stroke="#0b1b3f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="560" cy="40" r="26" fill="url(#ptGlow)"/>
+            <circle cx="560" cy="40" r="13" fill="none" stroke="#fff4b8" stroke-width="2.4" stroke-dasharray="3 4"/>
+            </g>
+            <!-- you left off here pin -->
+            <g transform="translate(300 90)"><path d="M0 0 C-11 -14 -14 -20 -14 -26 a14 14 0 1 1 28 0 C14 -20 11 -14 0 0 Z" fill="#fcc003"/><circle cx="0" cy="-26" r="5" fill="#1b2250"/></g>
+            <g font-family="inherit" font-size="14" font-weight="700" fill="#fff">
+            <text x="22" y="164">1 Beginner</text><text x="128" y="128">2 Intermediate</text><text x="500" y="72" fill="#fff4b8">3 Advanced</text>
+            <text x="250" y="48" fill="#fcc003">Pick up here</text>
+            </g>
+            </svg>
+          </div>
+          <div class="mini callout good"><strong>North-star outcome</strong><p>By the end of onboarding, you can enter a customer environment, understand a business problem, shape a sound Salesforce solution, engineer and validate it, and explain what is needed to take it safely toward production.</p>
           <svg class="ns-art" viewBox="0 0 640 170" role="img" aria-labelledby="nsT nsD" xmlns="http://www.w3.org/2000/svg">
             <title id="nsT">North star illustration</title>
             <desc id="nsD">A glowing north star above a dotted path that climbs from the bottom left across a hilly horizon.</desc>
@@ -262,7 +291,7 @@ body.gated{overflow:hidden}
             <path d="M452 30 L456 48 L474 52 L456 56 L452 74 L448 56 L430 52 L448 48 Z" fill="#fff"/>
             <path d="M0 150 C90 118 170 154 260 132 C350 110 420 140 520 124 C570 116 610 124 640 118 L640 170 L0 170 Z" fill="url(#nsHill)" opacity=".95"/>
             <path d="M40 150 C110 138 150 120 215 118 C290 116 330 96 390 82 C415 76 432 66 446 56" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9" opacity=".9"/>
-            <g font-family="inherit" font-size="11" font-weight="700" fill="#fff"><text x="38" y="164">You are here</text><text x="498" y="104" fill="#fff4b8">Customer-ready, safely</text></g>
+            <g font-family="inherit" font-size="14" font-weight="700" fill="#fff"><text x="38" y="164">You are here</text><text x="466" y="104" fill="#fff4b8">Customer-ready, safely</text></g>
           </svg></div>
         </div>
       </div>
@@ -276,17 +305,18 @@ body.gated{overflow:hidden}
         <div class="items">
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w1-discovering" onclick="event.stopPropagation()" aria-label="Mark done: Complete Discovering Salesforce onboarding experience"><span class="t">Complete <b>Discovering Salesforce</b> onboarding experience <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Attend the Discovering Salesforce new-hire onboarding experience and complete its assigned activities.</p>
+              <p>🌟 Join the Discovering Salesforce new-hire onboarding experience and complete all assigned activities to kick-start your Salesforce journey! 🚀</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w1-hm" onclick="event.stopPropagation()" aria-label="Mark done: Meet with your Hiring Manager"><span class="t">Meet with your Hiring Manager <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Have your first 1:1 with your hiring manager to align on expectations, goals and your onboarding plan.</p>
+              <p>🤝 Schedule your first 1:1 with your Hiring Manager to align on expectations, discuss your goals, and agree on your onboarding plan.</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w1-trailguide" onclick="event.stopPropagation()" aria-label="Mark done: Meet with your Trail Guide"><span class="t">Meet with your Trail Guide <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Connect with your assigned Trail Guide (onboarding buddy) for a walkthrough and to raise any early questions.</p>
+              <p>🤝 Connect with your assigned Trail Guide (onboarding buddy) for an onboarding walkthrough, get familiar with the essentials, and ask any early questions.</p>
+              <p>🧭 Team up with your Trail Guide to discover and join the right Slack channels to stay connected and in the loop!</p>
             </div>
           </details>
         </div>
@@ -659,30 +689,31 @@ optimizing-agentforce-cost</code></pre>
         <div class="items">
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w34-amex" onclick="event.stopPropagation()" aria-label="Mark done: AMEX Credit Card request"><span class="t">AMEX Credit Card request <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Submit your corporate AMEX credit card request as part of onboarding.</p>
+              <p>💳 Submit your corporate AMEX card application as part of your onboarding essentials.</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w34-ou-meetings" onclick="event.stopPropagation()" aria-label="Mark done: Joining the OU / Team Meetings"><span class="t">Joining the OU / Team Meetings <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Review applicable regional team meetings.</p>
+              <p>📅 Review the relevant OU and Regional team meetings, and get familiar with key recurring sessions and team touchpoints. 🌍</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w34-slack-channels" onclick="event.stopPropagation()" aria-label="Mark done: Join the relevant Slack channels"><span class="t">Join the relevant Slack channels <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Join the FDE and regional team Slack channels relevant to your role.</p>
+              <p>💬 Join the FDE and Regional Slack channels relevant to your role to stay connected and informed.</p>
+              <p>🧭 Not sure which ones? Check with your Trail Guide and Hiring Manager for guidance. 🚀</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w34-bootcamp" onclick="event.stopPropagation()" aria-label="Mark done: FDE onboarding Bootcamp"><span class="t">FDE onboarding Bootcamp <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>This program is an intensive, cohort-based learning experience designed to accelerate readiness for client-facing work.</p>
+              <p>🚀 Dive into an intensive, cohort-based learning experience designed to fast-track your skills, build confidence, and get you client-ready! 🎯</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w34-act" onclick="event.stopPropagation()" aria-label="Mark done: All mandatory ACT (Astro Course Tracker) courses completed"><span class="t">All mandatory ACT (Astro Course Tracker) courses completed <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Complete all mandatory courses assigned to you in ACT (Astro Course Tracker).</p>
+              <p>📚 Complete all mandatory learning courses assigned to you in ACT (Astro Course Tracker) to stay on track with your onboarding journey!</p>
             </div>
           </details>
-          <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w34-trailmix" onclick="event.stopPropagation()" aria-label="Mark done: Complete the required Trailhead Trailmixes"><span class="t">Complete the required Trailhead Trailmixes <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
+          <details class="item"><summary><input type="checkbox" class="chk-box" data-done="w34-trailmix" onclick="event.stopPropagation()" aria-label="Mark done: Complete the required Trailhead Trailmixes &amp; Cetifications"><span class="t">Complete the required Trailhead Trailmixes &amp; Cetifications <b class="optional">Optional</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">              
               <ul class="pts">
                 <li><a href="https://trailhead.salesforce.com/content/learn/trails/salesforce_advantage?trailmix_creator_id=smadenahally1&trailmix_slug=get-started-with-salesforce-part-1" target="_blank">Get to Know Salesforce</a></li>
@@ -895,13 +926,14 @@ node_modules/
         <div class="sec-h"><span class="n">4</span><div><h3>Claude Code best practices</h3><p class="sub">use it as an engineering partner</p></div></div>        
         <p>Claude Code can accelerate repository exploration, implementation, refactoring and test creation. It does not own engineering accountability. Treat generated changes as proposals that must be inspected, tested and reviewed.</p>
         <div class="grid2">
-          <div class="mini"><strong>Give context first</strong><p>Explain the business outcome, repository structure, platform constraints, relevant files and acceptance criteria.</p></div>
-          <div class="mini"><strong>Plan before edit</strong><p>Ask for repository reconnaissance and a proposed plan before authorising broad changes.</p></div>
-          <div class="mini"><strong>Work in small slices</strong><p>Implement one vertical slice, inspect the diff, run tests and iterate. Avoid giant one-shot prompts.</p></div>
-          <div class="mini"><strong>Protect the boundary</strong><p>Never paste secrets or restricted customer data. Review tool permissions and commands before approval.</p></div>
+          <div class="mini"><strong>🧭 Give context first</strong><p>Explain the business outcome, repository structure, platform constraints, relevant files and acceptance criteria.</p></div>
+          <div class="mini"><strong>🗺️ Plan before edit</strong><p>Ask for repository reconnaissance and a proposed plan before authorising broad changes.</p></div>
+          <div class="mini"><strong>🔨 Work in small slices</strong><p>Implement one vertical slice, inspect the diff, run tests and iterate. Avoid giant one-shot prompts.</p></div>
+          <div class="mini"><strong>🛡️ Protect the boundary</strong><p>Never paste secrets or restricted customer data. Review tool permissions and commands before approval.</p></div>
         </div>
-        <p><b>Reusable prompt pattern:</b></p>
-        <pre><button class="copy">Copy</button><code>Act as a senior Salesforce Forward Deployed Engineer working in this repository.
+        <div class="items" style="margin-top: 12px;"><details class="item"><summary><span class="t">♻️ Reusable prompt pattern</span><span class="exp" aria-hidden="true"></span></summary>
+          <div class="body">
+          <pre><button class="copy">Copy</button><code>Act as a senior Salesforce Forward Deployed Engineer working in this repository.
 
 Outcome:
 [Describe the customer/business outcome.]
@@ -927,8 +959,8 @@ First inspect the repository and propose a plan.
 Do not edit files until I approve the plan.
 After implementation, summarise changed files, tests run,
 risks, assumptions and recommended next steps.</code></pre>
-
-
+          </div>
+        </details></div>
         
         <p class="sec-intro">Claude Code is most useful when the project tells it how you work. Set these up once per project.</p>
         <div class="items">
@@ -1060,7 +1092,15 @@ ls .claude/CLAUDE.md CLAUDE.md 2&gt;/dev/null</code></pre>
         </div>
       </section>
 
-      <div class="lab"><h3>Practical lab · First reviewed change</h3><ol><li>Generate a clean Salesforce DX project and connect to the training org.</li><li>Retrieve one small metadata component agreed with your buddy.</li><li>Ask Claude Code to explain the component and propose a safe improvement — plan only.</li><li>Implement one bounded change, add/update tests and inspect the diff.</li><li>Open a PR with the problem, approach, test evidence and known risks.</li></ol><p><b>Evidence:</b> project URL, PR URL, test output and a short explanation of what you learned.</p></div>
+      <div class="lab"><h3>🧪 Practical lab · First reviewed change</h3>
+        <ol>
+          <li>🏗️ Generate a clean Salesforce DX project and connect to the training org.</li>
+          <li>📥 Retrieve one small metadata component agreed with your buddy.</li>
+          <li>🔍 Ask Claude Code to explain the component and propose a safe improvement — plan only.</li>
+          <li>🛠️ Implement one bounded change, add/update tests and inspect the diff.</li>
+          <li>🚀 Open a PR with the problem, approach, test evidence and known risks.</li>
+        </ol>
+        <p><b>🏆 Evidence of Completion:</b> project URL, PR URL, test output and a short explanation of what you learned.</p></div>
       </div>      
       <div class="sec-fold-head fold-pill" role="button" tabindex="0" aria-expanded="true" aria-controls="intermediate-w67-body"><span class="tag">Suggested: <b>Weeks 7-8</b></span><span class="sec-caret" aria-hidden="true"></span></div>
       <div class="sec-fold-body" id="intermediate-w67-body">
@@ -1335,12 +1375,12 @@ sf agent test run --api-name My_Agent_Tests --wait 15 --result-format json -o cl
         <div class="items">
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="sh-video" onclick="event.stopPropagation()" aria-label="Mark done: Watch Role Resources Overview Video"><span class="t">Watch Role Resources <a href="https://drive.google.com/file/d/1bG3vUMlHMD64ek1VeWUYWtj0TC9twL5o/view" target="_blank">Overview Video (6 min)</a> <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Watch the 6-minute Role Resources <a href="https://drive.google.com/file/d/1bG3vUMlHMD64ek1VeWUYWtj0TC9twL5o/view" target="_blank">Overview video</a> in the Skills Hub.</p>
+              <p>🎬 Watch the 6-minute Role Resources <a href="https://drive.google.com/file/d/1bG3vUMlHMD64ek1VeWUYWtj0TC9twL5o/view" target="_blank">Overview video</a> in the Skills Hub to get familiar with the key resources available to support you in your role.</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="sh-rate" onclick="event.stopPropagation()" aria-label="Mark done: Rate your Skills based on FDE Leveling Guides"><span class="t">Rate your Skills based on FDE Leveling Guides <b class="required">Required</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Rate yourself against the <a href="https://docs.google.com/spreadsheets/d/1vwadXDZBRyzY2tNZRlFPIHYvEYCsF-3eC8-9xnbqNcE/edit?gid=1539256411#gid=1539256411" target="_blank">FDE Leveling Guides</a> so engagement staffing and your development plan reflect your current skills.</p>
+              <p>📊 Assess your current skills against the <a href="https://docs.google.com/spreadsheets/d/1vwadXDZBRyzY2tNZRlFPIHYvEYCsF-3eC8-9xnbqNcE/edit?gid=1539256411#gid=1539256411" target="_blank">FDE Leveling Guides</a> to help align engagement staffing, identify development opportunities, and shape your personal growth plan.</p>
             </div>
           </details>
         </div>
@@ -1860,12 +1900,13 @@ zcc plugin ls</code></pre>
         <div class="items">          
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-interop" onclick="event.stopPropagation()" aria-label="Mark done: Multi-agent &amp;amp; interoperability"><span class="t">Multi-agent &amp; interoperability <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p><code><b>/designing-agentforce:agent-architecture</b></code> covers SOMA, MOMA, A2A and MCP: what is GA vs pilot, supervisor vs handoff modes, connected subagents and their limits. Use it before you promise a multi-agent architecture to a client.</p>
+              <p>🏗️ Explore <code><b>/designing-agentforce:agent-architecture</b></code> to understand SOMA, MOMA, A2A and MCP, including GA vs. pilot capabilities, supervisor vs. handoff modes, connected subagents, and their limitations.</p>
+              <p>💡 Pro tip: Use this guide before proposing or committing to a multi-agent architecture with a client. Make sure you understand what's supported, what's still evolving, and the architectural trade-offs.</p>                               
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-voice" onclick="event.stopPropagation()" aria-label="Mark done: Agentforce Voice"><span class="t">Agentforce Voice <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Benchforce benchmarks, voice-specific instructions, endpointing and SIP behaviour, and the voice path of <code><b>/agentforce-investigator:fullstack</b></code>.</p>
+              <p>🎙️ Benchforce benchmarks, voice-specific instructions, endpointing and SIP behaviour, and the voice path of <code><b>/agentforce-investigator:fullstack</b></code>.</p>
             </div>
           </details>
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-mcpsec" onclick="event.stopPropagation()" aria-label="Mark done: Security of the toolchain"><span class="t">Security of the toolchain <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
@@ -1877,10 +1918,9 @@ zcc plugin ls</code></pre>
           </details>         
           <details class="item"><summary><input type="checkbox" class="chk-box" data-done="el-runtimes" onclick="event.stopPropagation()" aria-label="Mark done: Multi-runtime"><span class="t">Multi-runtime <b class="optional">Optional</b><b class="newb">New</b></span><span class="exp" aria-hidden="true"></span></summary>
             <div class="body">
-              <p>Run the same task in Claude Code, Codex or opencode from Zana to compare outcomes and cost. <code><b>claude-unleashed</b></code> handles long autonomous runs and workflows.</p>
+              <p>🧪 Run the same task using Claude Code, Codex, or Zana to evaluate output quality, accuracy, and cost. 🤖 Use <code><b>claude-unleashed</b></code> for long-running autonomous tasks and complex, multi-step workflows.</p>
             </div>
           </details>
-
         </div>
       </section>
 
@@ -1909,7 +1949,16 @@ zcc plugin ls</code></pre>
         </div>
       </section>
 
-      <div class="lab"><h3>Capstone lab · A production-minded agentic feature</h3><ol><li>Choose a bounded customer scenario and define the user/business outcome.</li><li>Document current state, target journey, architecture and non-functional requirements.</li><li>Implement a thin vertical slice in a non-production environment.</li><li>Create deterministic tests and an agent evaluation set, including failure and safety cases.</li><li>Demonstrate observability, escalation and rollback behaviour.</li><li>Present a go/no-go recommendation with evidence, residual risks and next steps.</li></ol><p><b>Evidence:</b> architecture artefacts, PRs, automated test/evaluation results, threat model and operational runbook.</p></div>
+      <div class="lab"><h3>🏆 Capstone Lab · Build a Production-Ready Agentic Feature</h3>
+        <ol>
+          <li>🎯 Choose a bounded customer scenario and define the user/business outcome.</li>
+          <li>🗺️ Document current state, target journey, architecture and non-functional requirements.</li>
+          <li>🛠️ Implement a thin vertical slice in a non-production environment.</li>
+          <li>🧪 Create deterministic tests and an agent evaluation set, including failure and safety cases.</li>
+          <li>📊 Demonstrate observability, escalation and rollback behaviour.</li>
+          <li>🎤 Present a go/no-go recommendation with evidence, residual risks and next steps.</li>
+        </ol>
+        <p><b>🏅 Evidence of Completion:</b> architecture artefacts, PRs, automated test/evaluation results, threat model and operational runbook.</p></div>
       </div>
       <div class="feedback">
         <label class="feedback-label" for="fb-advanced">Feedback</label>
@@ -1923,10 +1972,10 @@ zcc plugin ls</code></pre>
       <div class="kicker">Finish line · Graduation</div><h2>🎓 Ready for the field</h2>
       <p>Completion is based on demonstrated capability, not just attendance or tool installation. The FDE lead or onboarding buddy should review the evidence and agree the level of autonomy appropriate for the new joiner.</p>
       <div class="grid2">
-        <div class="mini"><strong>Beginner sign-off</strong><p>Environment ready, access understood, training org connected and Salesforce/FDE fundamentals explained.</p></div>
-        <div class="mini"><strong>Intermediate sign-off</strong><p>Working DX project, scoped metadata change, validated tests and a reviewed PR with clear evidence.</p></div>
-        <div class="mini"><strong>Advanced sign-off</strong><p>Capstone architecture, secure implementation, test/evaluation evidence and production readiness review.</p></div>
-        <div class="mini"><strong>Lead recommendation</strong><p>Agree strengths, remaining learning goals, first customer assignment and support model.</p></div>
+        <div class="mini"><strong>🐢 Beginner sign-off</strong><p>Environment ready, access understood, training org connected and Salesforce/FDE fundamentals explained.</p></div>
+        <div class="mini"><strong>🚶 Intermediate sign-off</strong><p>Working DX project, scoped metadata change, validated tests and a reviewed PR with clear evidence.</p></div>
+        <div class="mini"><strong>🚀 Advanced sign-off</strong><p>Capstone architecture, secure implementation, test/evaluation evidence and production readiness review.</p></div>
+        <div class="mini"><strong>🏆 Lead recommendation</strong><p>Agree strengths, remaining learning goals, first customer assignment and support model.</p></div>
       </div>
       <div class="outcome"><strong>Graduation principle</strong>Can this FDE independently take a well-scoped problem from discovery to a reviewed, tested and supportable Salesforce solution — while knowing when to ask for help?</div>
       <div class="checkpoint"><button class="btn primary" onclick="window.print()">Print / Save as PDF</button><button onclick="exportProgress()">Export progress summary</button></div>
@@ -2238,8 +2287,8 @@ const stages={
  intermediate:{title:"INTERMEDIATE",sub:"YOU CAN BUILD WITH CONFIDENCE.",next:"Advanced"},
  advanced:{title:"ADVANCED",sub:"YOU'RE READY TO LEAD DELIVERY.",next:"Graduation"}
 };
-const tasks={beginner:["w1-discovering","w1-hm","w1-trailguide","w34-amex","w34-ou-meetings","w34-slack-channels","w34-bootcamp","w34-act","w34-trailmix","a-fde-git","a-qbranch-org","a-nextgen-ai","a-gitsoma-devbar","a-gus","b-node","b-java","b-git","b-gh","b-sf-cli","i-install","i-ext","g-config","devbar-install","ai-tool-install","s-skills","s-plugins","claudecode-install"],intermediate:["l-dx","d-gen","d-sdo","d-auth","d-baseline","d-validate","s-ignore","c-md","c-habits","c-launch","v-run","i2-intake","i2-mcp-auth","i2-mcp-use","i2-adlc-author","i2-adlc-discover","i2-adlc-preview","i2-adlc-deploy","i2-design","i2-audit","i2-tests","i2-debug","i2-map","w6-skill-engage-intake","w6-plugin-adlc","w6-plugin-designing-af","w6-plugin-auditing-af"],advanced:["sh-video","sh-rate","ad-harness","ad-session","ad-faiulure","ad-pw","ad-HITL","ad-CRUD","ad-threat","ad-prod-prep","ad-observ","a2-harness-install","a2-harness-run","a2-obs-trace","a2-obs-stdm","a2-obs-splunk","a2-obs-replay","a2-test-escal","a2-test-whatsapp","a2-test-voice","a2-opt","a2-zana-setup","a2-zana-squad","a2-zana-schedule","ad-delivery","layers-testing-str","ad-unit-test","ad-manual-func-test","ad-batch-test","ad-automated-test","ad-conv-test","ad-voice-eval-test"]};
-const required={beginner:["w1-discovering","w1-hm","w1-trailguide","w34-amex","w34-ou-meetings","w34-slack-channels","w34-bootcamp","w34-act","w34-trailmix","a-fde-git","a-qbranch-org","a-nextgen-ai","a-gitsoma-devbar","a-gus","b-node","b-java","b-git","b-gh","b-sf-cli","i-install","i-ext","g-config","devbar-install","ai-tool-install","s-skills","s-plugins","claudecode-install"],intermediate:["l-dx","d-gen","d-sdo","d-auth","d-baseline","d-validate","s-ignore","c-md","c-habits","c-launch","v-run","i2-intake","i2-mcp-auth","i2-mcp-use","i2-adlc-author","i2-adlc-discover","i2-adlc-preview","i2-adlc-deploy","i2-design","i2-audit","i2-tests","i2-debug","i2-map","w6-skill-engage-intake","w6-plugin-adlc","w6-plugin-designing-af","w6-plugin-auditing-af"],advanced:["sh-video","sh-rate","ad-harness","ad-session","ad-faiulure","ad-pw","ad-HITL","ad-CRUD","ad-threat","ad-prod-prep","ad-observ","a2-harness-install","a2-harness-run","a2-obs-trace","a2-obs-stdm","a2-obs-splunk","a2-obs-replay","a2-test-escal","a2-test-whatsapp","a2-test-voice","a2-opt","a2-zana-setup","a2-zana-squad","a2-zana-schedule","ad-delivery","layers-testing-str","ad-unit-test","ad-manual-func-test","ad-batch-test","ad-automated-test","ad-conv-test","ad-voice-eval-test"]};
+const tasks={beginner:["w1-discovering","w1-hm","w1-trailguide","w34-amex","w34-ou-meetings","w34-slack-channels","w34-bootcamp","w34-act","a-fde-git","a-qbranch-org","a-nextgen-ai","a-gitsoma-devbar","a-gus","b-node","b-java","b-git","b-gh","b-sf-cli","i-install","i-ext","g-config","devbar-install","ai-tool-install","s-skills","s-plugins","claudecode-install"],intermediate:["l-dx","d-gen","d-sdo","d-auth","d-baseline","d-validate","s-ignore","c-md","c-habits","c-launch","v-run","i2-intake","i2-mcp-auth","i2-mcp-use","i2-adlc-author","i2-adlc-discover","i2-adlc-preview","i2-adlc-deploy","i2-design","i2-audit","i2-tests","i2-debug","i2-map","w6-skill-engage-intake","w6-plugin-adlc","w6-plugin-designing-af","w6-plugin-auditing-af"],advanced:["sh-video","sh-rate","ad-harness","ad-session","ad-faiulure","ad-pw","ad-HITL","ad-CRUD","ad-threat","ad-prod-prep","ad-observ","a2-harness-install","a2-harness-run","a2-obs-trace","a2-obs-stdm","a2-obs-splunk","a2-obs-replay","a2-test-escal","a2-test-whatsapp","a2-test-voice","a2-opt","a2-zana-setup","a2-zana-squad","a2-zana-schedule","ad-delivery","layers-testing-str","ad-unit-test","ad-manual-func-test","ad-batch-test","ad-automated-test","ad-conv-test","ad-voice-eval-test"]};
+const required={beginner:["w1-discovering","w1-hm","w1-trailguide","w34-amex","w34-ou-meetings","w34-slack-channels","w34-bootcamp","w34-act","a-fde-git","a-qbranch-org","a-nextgen-ai","a-gitsoma-devbar","a-gus","b-node","b-java","b-git","b-gh","b-sf-cli","i-install","i-ext","g-config","devbar-install","ai-tool-install","s-skills","s-plugins","claudecode-install"],intermediate:["l-dx","d-gen","d-sdo","d-auth","d-baseline","d-validate","s-ignore","c-md","c-habits","c-launch","v-run","i2-intake","i2-mcp-auth","i2-mcp-use","i2-adlc-author","i2-adlc-discover","i2-adlc-preview","i2-adlc-deploy","i2-design","i2-audit","i2-tests","i2-debug","i2-map","w6-skill-engage-intake","w6-plugin-adlc","w6-plugin-designing-af","w6-plugin-auditing-af"],advanced:["sh-video","sh-rate","ad-harness","ad-session","ad-faiulure","ad-pw","ad-HITL","ad-CRUD","ad-threat","ad-prod-prep","ad-observ","a2-harness-install","a2-harness-run","a2-obs-trace","a2-obs-stdm","a2-obs-splunk","a2-obs-replay","a2-test-escal","a2-test-whatsapp","a2-test-voice","a2-opt","a2-zana-setup","a2-zana-squad","a2-zana-schedule","ad-delivery","layers-testing-str","ad-unit-test","ad-manual-func-test","ad-batch-test","ad-automated-test","ad-conv-test","ad-voice-eval-test"]};
 // Per-user state. These start empty and are loaded by loadState() once we know who is
 // signed in — each learner's data is stored under email-scoped keys (see uk()).
 let completed={},celebrated={},feedback={},review={},currentCelebrationStage=null;
